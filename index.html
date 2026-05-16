@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fragancias SK – Huele a quien quieres ser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --negro:        #080808;
+      --carbon:       #0f0f0f;
+      --grafito:      #1a1a1a;
+      --blanco:       #ffffff;
+      --cafe:         #9B7B52;
+      --cafe-claro:   #C4A882;
+      --cafe-oscuro:  #6B4E2A;
+      --dorado-sutil: rgba(212,175,106,0.12);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--negro); color: var(--blanco); font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--negro); }
+    ::-webkit-scrollbar-thumb { background: var(--cafe); border-radius: 2px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      padding: 1.8rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: all 0.5s ease;
+    }
+    nav.scrolled {
+      background: rgba(8,8,8,0.96);
+      backdrop-filter: blur(20px);
+      padding: 1rem 5%;
+      border-bottom: 1px solid rgba(155,123,82,0.18);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem; font-weight: 400;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--blanco); text-decoration: none;
+    }
+    .nav-logo span { color: var(--cafe); }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; align-items: center; }
+    .nav-links a {
+      color: rgba(255,255,255,0.68); text-decoration: none;
+      font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--cafe-claro); }
+    .nav-cta {
+      border: 1px solid var(--cafe) !important; color: var(--cafe) !important;
+      padding: 0.45rem 1.3rem; transition: all 0.3s !important;
+    }
+    .nav-cta:hover { background: var(--cafe) !important; color: var(--negro) !important; }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .nav-hamburger span { display: block; width: 24px; height: 1.5px; background: var(--blanco); transition: all 0.3s; }
+    .nav-mobile {
+      display: none; position: fixed; inset: 0;
+      background: var(--negro); z-index: 999;
+      flex-direction: column; align-items: center; justify-content: center; gap: 2.2rem;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--blanco); text-decoration: none; letter-spacing: 0.08em; transition: color 0.3s; }
+    .nav-mobile a:hover { color: var(--cafe); }
+    .nav-mobile-close { position: absolute; top: 1.8rem; right: 5%; font-size: 2.4rem; color: var(--blanco); cursor: pointer; background: none; border: none; line-height: 1; }
+
+    /* HERO */
+    .hero {
+      height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      position: relative; overflow: hidden; padding: 0 5%;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 65% 35%, rgba(155,123,82,0.13) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 75%, rgba(107,78,42,0.08) 0%, transparent 50%),
+        var(--negro);
+      z-index: 0;
+    }
+    .hero-orb {
+      position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.14;
+    }
+    .orb-1 { width: 500px; height: 500px; background: var(--cafe); top: -120px; right: -100px; animation: floatA 9s ease-in-out infinite; }
+    .orb-2 { width: 350px; height: 350px; background: var(--cafe-oscuro); bottom: -80px; left: -70px; animation: floatB 11s ease-in-out infinite; }
+    @keyframes floatA { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-28px) scale(1.04)} }
+    @keyframes floatB { 0%,100%{transform:translateY(0)} 50%{transform:translateY(22px)} }
+    .hero-line { position: absolute; top: 50%; transform: translateY(-50%); width: 1px; height: 110px; background: linear-gradient(to bottom, transparent, var(--cafe), transparent); opacity: 0.4; }
+    .hero-line-l { left: 8%; }
+    .hero-line-r { right: 8%; }
+    .hero-content { position: relative; z-index: 1; max-width: 900px; }
+    .hero-eyebrow { display: block; font-size: 0.67rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--cafe-claro); margin-bottom: 1.5rem; font-weight: 500; opacity: 0; animation: fadeUp 0.8s 0.3s forwards; }
+    .hero-titulo { font-family: 'Playfair Display', serif; font-size: clamp(4rem, 10vw, 8.5rem); font-weight: 700; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 0.25em; opacity: 0; animation: fadeUp 1s 0.5s forwards; }
+    .hero-titulo em { font-style: italic; color: var(--cafe-claro); }
+    .hero-slogan { font-family: 'Playfair Display', serif; font-size: clamp(1.2rem, 2.8vw, 1.8rem); font-style: italic; font-weight: 600; color: rgba(255,255,255,0.65); margin-bottom: 3rem; letter-spacing: 0.04em; opacity: 0; animation: fadeUp 1s 0.7s forwards; }
+    .hero-ctas { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; opacity: 0; animation: fadeUp 1s 0.9s forwards; }
+    .hero-scroll { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.6rem; z-index: 1; opacity: 0; animation: fadeIn 1s 1.6s forwards; }
+    .hero-scroll span { font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+    .scroll-mouse { width: 20px; height: 32px; border: 1px solid rgba(255,255,255,0.28); border-radius: 10px; position: relative; }
+    .scroll-mouse::after { content:''; position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 2.5px; height: 6px; background: var(--cafe-claro); border-radius: 2px; animation: scrollDot 2s infinite; }
+    @keyframes scrollDot { 0%{opacity:1;transform:translateX(-50%) translateY(0)} 100%{opacity:0;transform:translateX(-50%) translateY(12px)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn  { from{opacity:0} to{opacity:1} }
+    /* Sin JS ni animaciones: hero visible por defecto */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-eyebrow,.hero-titulo,.hero-slogan,.hero-ctas,.hero-scroll { opacity:1 !important; animation:none !important; transform:none !important; }
+    }
+    .no-js .hero-eyebrow,.no-js .hero-titulo,.no-js .hero-slogan,.no-js .hero-ctas { opacity:1; animation:none; transform:none; }
+
+    /* BUTTONS */
+    .btn-cafe { background: var(--cafe); color: var(--negro); padding: 1rem 2.5rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; display: inline-block; }
+    .btn-cafe:hover { background: var(--cafe-claro); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--blanco); padding: 1rem 2.5rem; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(255,255,255,0.28); transition: all 0.3s; display: inline-block; }
+    .btn-outline:hover { border-color: var(--cafe-claro); color: var(--cafe-claro); transform: translateY(-2px); }
+
+    /* SEPARADOR */
+    .sep { width: 100%; height: 1px; background: linear-gradient(to right, transparent, var(--cafe), transparent); opacity: 0.3; }
+
+    /* REVEAL — ocultar solo cuando JS está listo (evita página en blanco sin JS) */
+    .reveal { transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal-l { transition: opacity 0.9s ease, transform 0.9s ease; }
+    .reveal-r { transition: opacity 0.9s ease, transform 0.9s ease; }
+    .stagger > * { transition: opacity 0.65s ease, transform 0.65s ease; }
+    .js-ready .reveal { opacity: 0; transform: translateY(35px); }
+    .js-ready .reveal-l { opacity: 0; transform: translateX(-35px); }
+    .js-ready .reveal-r { opacity: 0; transform: translateX(35px); }
+    .js-ready .stagger > * { opacity: 0; transform: translateY(28px); }
+    .reveal.vis, .reveal-l.vis, .reveal-r.vis, .stagger.vis > * { opacity: 1; transform: none; }
+    .stagger.vis > *:nth-child(1){transition-delay:0s}
+    .stagger.vis > *:nth-child(2){transition-delay:.1s}
+    .stagger.vis > *:nth-child(3){transition-delay:.2s}
+    .stagger.vis > *:nth-child(4){transition-delay:.3s}
+    .stagger.vis > *:nth-child(5){transition-delay:.4s}
+    .stagger.vis > *:nth-child(6){transition-delay:.5s}
+
+    /* SECTION LABELS */
+    .label { display: block; font-size: 0.62rem; letter-spacing: 0.42em; text-transform: uppercase; color: var(--cafe); margin-bottom: 0.9rem; font-weight: 600; }
+    .titulo { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 4.5vw, 4rem); font-weight: 700; line-height: 1.15; }
+    .titulo em { font-style: italic; color: var(--cafe-claro); }
+    .divider { width: 55px; height: 1px; background: var(--cafe); margin: 1.8rem 0; }
+    .divider-c { margin: 1.8rem auto; }
+
+    /* NOSOTROS */
+    #nosotros { background: var(--carbon); padding: 8rem 5%; }
+    .nosotros-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; max-width: 1280px; margin: 0 auto; }
+    .nosotros-p { color: rgba(255,255,255,0.62); line-height: 1.95; font-size: 0.88rem; font-weight: 300; margin-bottom: 1.2rem; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.8rem; }
+    .stat { text-align: center; padding: 1.4rem 1rem; border: 1px solid rgba(155,123,82,0.18); background: rgba(155,123,82,0.04); }
+    .stat-n { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; color: var(--cafe-claro); display: block; }
+    .stat-l { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.45); display: block; margin-top: 0.3rem; }
+    .quote-card { background: var(--grafito); padding: 3rem; position: relative; overflow: hidden; }
+    .quote-card::before { content:'"'; font-family:'Playfair Display',serif; font-size:14rem; color: var(--dorado-sutil); position:absolute; top:-2rem; left:0; line-height:1; color:rgba(155,123,82,0.1); }
+    .quote-text { font-family:'Playfair Display',serif; font-size:1.6rem; font-style:italic; font-weight:600; color:var(--blanco); line-height:1.55; position:relative; z-index:1; }
+    .quote-author { margin-top:1.8rem; font-size:0.65rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--cafe); position:relative; z-index:1; }
+
+    /* CATÁLOGO */
+    .catalogo-section { padding: 8rem 5%; }
+    .catalogo-header { text-align: center; margin-bottom: 4rem; }
+    .catalogo-header p { color: rgba(255,255,255,0.52); font-size: 0.88rem; max-width: 480px; margin: 1.2rem auto 0; font-weight: 300; line-height: 1.7; }
+    .producto-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(155,123,82,0.12); }
+    .producto-card { background: var(--carbon); overflow: hidden; transition: transform 0.4s ease; cursor: pointer; position: relative; }
+    .producto-card:hover { transform: scale(1.015); z-index: 2; }
+    .producto-img {
+      width: 100%; aspect-ratio: 3/4;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .producto-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+    .prod-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .prod-icon { font-size: 2.8rem; opacity: 0.28; }
+    .prod-ph-text { font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.2); margin-top: 0.6rem; text-align: center; padding: 0 1rem; }
+    .prod-label { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:2rem 1.5rem; }
+    .prod-marca { font-family:'Poppins',sans-serif; font-size:0.52rem; letter-spacing:0.45em; text-transform:uppercase; color:rgba(255,255,255,0.45); margin-bottom:1.2rem; }
+    .prod-nombre-grande { font-family:'Playfair Display',serif; font-size:1.55rem; font-weight:700; color:rgba(255,255,255,0.92); line-height:1.2; text-align:center; }
+    .prod-tipo { font-size:0.48rem; letter-spacing:0.35em; text-transform:uppercase; color:rgba(255,255,255,0.3); margin-top:1.2rem; font-family:'Poppins',sans-serif; }
+    .prod-linea { width:28px; height:1px; background:rgba(255,255,255,0.2); margin:1rem auto; }
+    .prod-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,8,0.88) 0%, transparent 55%); }
+    .producto-info { padding: 1.4rem 1.5rem 1.5rem; background: var(--grafito); }
+    .prod-nombre { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:400; color:var(--blanco); letter-spacing:0.02em; margin-bottom:0.25rem; }
+    .prod-ml { font-size:0.6rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--cafe-claro); margin-bottom:0.75rem; }
+    .prod-footer { display:flex; justify-content:space-between; align-items:center; }
+    .prod-precio { font-family:'Playfair Display',serif; font-size:0.95rem; font-weight:400; color:var(--cafe-claro); }
+    .prod-btn { font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--negro); background:var(--cafe); padding:0.4rem 0.85rem; text-decoration:none; transition:background 0.3s; }
+    .prod-btn:hover { background:var(--cafe-claro); }
+    .catalogo-cta { text-align:center; margin-top:3rem; }
+
+    /* ENVÍOS */
+    #envios { background: var(--grafito); padding: 8rem 5%; text-align: center; }
+    .envios-inner { max-width: 900px; margin: 0 auto; }
+    .envios-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
+    .envio-card { padding: 2.5rem 1.5rem; background: var(--carbon); border: 1px solid rgba(155,123,82,0.14); transition: border-color 0.3s, transform 0.3s; }
+    .envio-card:hover { border-color: var(--cafe); transform: translateY(-5px); }
+    .envio-icon { font-size: 2.2rem; display: block; margin-bottom: 1.1rem; }
+    .envio-titulo { font-family:'Playfair Display',serif; font-size:1.25rem; margin-bottom:0.65rem; }
+    .envio-desc { font-size:0.8rem; color:rgba(255,255,255,0.52); line-height:1.75; font-weight:300; }
+
+    /* CONTACTO */
+    #contacto { background: var(--negro); padding: 8rem 5%; text-align: center; }
+    .contacto-inner { max-width: 680px; margin: 0 auto; }
+    .contacto-titulo { font-family:'Playfair Display',serif; font-size:clamp(2.4rem,5vw,3.8rem); font-weight:700; line-height:1.2; margin-bottom:1.4rem; }
+    .contacto-titulo em { font-style:italic; color:var(--cafe-claro); }
+    .contacto-desc { font-size:0.88rem; color:rgba(255,255,255,0.58); line-height:1.85; margin-bottom:3rem; font-weight:300; }
+    .contacto-btns { display:flex; gap:1.2rem; justify-content:center; flex-wrap:wrap; margin-bottom:3.5rem; }
+    .btn-wa { display:inline-flex; align-items:center; gap:0.65rem; background:#25D366; color:#fff; padding:1rem 2.3rem; font-size:0.72rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; text-decoration:none; transition:all 0.3s; }
+    .btn-wa:hover { background:#1ebe5d; transform:translateY(-2px); }
+    .btn-ig { display:inline-flex; align-items:center; gap:0.65rem; background:transparent; color:var(--blanco); padding:1rem 2.3rem; font-size:0.72rem; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; text-decoration:none; border:1px solid rgba(255,255,255,0.22); transition:all 0.3s; }
+    .btn-ig:hover { border-color:#E1306C; color:#E1306C; transform:translateY(-2px); }
+    .contacto-datos { display:flex; justify-content:center; gap:3rem; padding-top:3rem; border-top:1px solid rgba(155,123,82,0.18); flex-wrap:wrap; }
+    .dato-label { font-size:0.58rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--cafe); display:block; margin-bottom:0.4rem; }
+    .dato-val { font-family:'Playfair Display',serif; font-size:1.1rem; color:rgba(255,255,255,0.82); }
+
+    /* FOOTER */
+    footer { background: var(--carbon); padding: 2.5rem 5%; border-top: 1px solid rgba(155,123,82,0.12); }
+    .footer-inner { max-width:1280px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem; }
+    .footer-logo { font-family:'Playfair Display',serif; font-size:1.4rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--blanco); text-decoration:none; }
+    .footer-logo span { color:var(--cafe); }
+    .footer-copy { font-size:0.65rem; color:rgba(255,255,255,0.3); letter-spacing:0.06em; }
+    .footer-social { display:flex; gap:1.5rem; }
+    .footer-social a { color:rgba(255,255,255,0.38); text-decoration:none; font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; transition:color 0.3s; }
+    .footer-social a:hover { color:var(--cafe-claro); }
+
+    /* FLOATING WA */
+    .float-wa { position:fixed; bottom:2rem; right:2rem; z-index:500; background:#25D366; width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 4px 20px rgba(37,211,102,0.38); animation:waPulse 3s infinite; transition:transform 0.3s; }
+
+    /* MODAL COLECCIÓN — grid de tarjetas */
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.96); z-index:2000; overflow-y:auto; }
+    .modal-overlay.open { display:block; }
+    .modal-box { background:var(--carbon); width:100%; min-height:100vh; position:relative; }
+    .modal-head {
+      padding:1.4rem 2rem; border-bottom:1px solid rgba(155,123,82,0.15);
+      display:flex; flex-direction:column; gap:0.9rem;
+      position:sticky; top:0; background:var(--carbon); z-index:10;
+      box-shadow:0 4px 24px rgba(0,0,0,0.5);
+    }
+    .modal-head-top { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+    .modal-titulo { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:var(--blanco); }
+    .modal-subtitulo { font-size:0.6rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--cafe); }
+    .modal-close-btn { background:none; border:1px solid rgba(255,255,255,0.2); color:var(--blanco); width:40px; height:40px; font-size:1.4rem; cursor:pointer; transition:all 0.3s; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .modal-close-btn:hover { border-color:var(--cafe); color:var(--cafe); }
+    .modal-search-row { display:flex; gap:0.8rem; align-items:center; flex-wrap:wrap; }
+    .modal-search { flex:1; min-width:200px; padding:0.8rem 1.1rem; background:var(--grafito); border:1px solid rgba(155,123,82,0.2); color:var(--blanco); font-family:'Poppins',sans-serif; font-size:0.85rem; outline:none; transition:border-color 0.3s; }
+    .modal-search:focus { border-color:var(--cafe); }
+    .modal-search::placeholder { color:rgba(255,255,255,0.3); }
+    .modal-count { font-size:0.62rem; color:rgba(255,255,255,0.4); letter-spacing:0.1em; white-space:nowrap; }
+    .modal-body { padding:2rem; }
+
+    /* Tarjetas del catálogo */
+    .modal-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1.2rem; }
+    .mc-card { background:var(--grafito); border:1px solid rgba(155,123,82,0.1); display:flex; flex-direction:column; transition:border-color 0.25s, transform 0.25s; }
+    .mc-card:hover { border-color:rgba(155,123,82,0.4); transform:translateY(-3px); }
+    .mc-img-wrap { position:relative; aspect-ratio:3/4; overflow:hidden; cursor:pointer; }
+    .mc-img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.4s; }
+    .mc-img-wrap:hover .mc-img { transform:scale(1.05); }
+    .mc-img-ph { width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:var(--carbon); font-size:2.5rem; }
+    .mc-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(8,8,8,0.7) 0%,transparent 55%); }
+    .mc-body { padding:0.9rem 1rem; flex:1; display:flex; flex-direction:column; gap:0.4rem; }
+    .mc-nombre { font-family:'Playfair Display',serif; font-size:0.95rem; font-weight:700; color:var(--blanco); line-height:1.25; cursor:pointer; transition:color 0.2s; }
+    .mc-nombre:hover { color:var(--cafe-claro); }
+    .mc-inspirado { font-size:0.65rem; color:rgba(255,255,255,0.48); line-height:1.4; }
+    .mc-precio { font-family:'Playfair Display',serif; font-size:0.88rem; color:var(--cafe-claro); margin-top:auto; padding-top:0.5rem; }
+    .mc-footer { padding:0 1rem 1rem; display:flex; flex-direction:column; gap:0.5rem; }
+    .mc-qty-row { display:flex; align-items:center; gap:0; border:1px solid rgba(155,123,82,0.25); align-self:flex-start; }
+    .mc-qty-btn { background:none; border:none; color:var(--blanco); width:32px; height:32px; font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.2s; }
+    .mc-qty-btn:hover { background:rgba(155,123,82,0.2); }
+    .mc-qty-val { width:36px; height:32px; display:flex; align-items:center; justify-content:center; font-size:0.85rem; font-weight:600; color:var(--blanco); border-left:1px solid rgba(155,123,82,0.2); border-right:1px solid rgba(155,123,82,0.2); }
+    .mc-btn-carrito { width:100%; padding:0.65rem; background:var(--cafe); color:var(--negro); border:none; cursor:pointer; font-family:'Poppins',sans-serif; font-size:0.62rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; transition:background 0.2s; display:flex; align-items:center; justify-content:center; gap:0.4rem; }
+    .mc-btn-carrito:hover { background:var(--cafe-claro); }
+    .mc-btn-carrito.added { background:#2a7a4a; color:#fff; }
+    .modal-empty { text-align:center; padding:5rem 1rem; color:rgba(255,255,255,0.3); font-size:0.9rem; }
+    /* IMAGE POPUP */
+    .img-popup-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:3000; align-items:center; justify-content:center; padding:1rem; }
+    .img-popup-overlay.open { display:flex; }
+    .img-popup-box { background:var(--grafito); border:1px solid rgba(155,123,82,0.25); max-width:380px; width:100%; position:relative; box-shadow:0 20px 60px rgba(0,0,0,0.8); }
+    .img-popup-close { position:absolute; top:0.7rem; right:0.7rem; background:rgba(0,0,0,0.75); border:none; color:var(--blanco); width:34px; height:34px; font-size:1.3rem; cursor:pointer; z-index:1; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:background 0.2s; line-height:1; }
+    .img-popup-close:hover { background:rgba(155,123,82,0.85); }
+    .img-popup-img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; }
+    .img-popup-img-error { width:100%; aspect-ratio:3/4; display:flex; align-items:center; justify-content:center; background:var(--carbon); font-size:3rem; }
+    .img-popup-info { padding:1rem 1.4rem 1.4rem; }
+    .img-popup-marca { font-size:0.57rem; letter-spacing:0.38em; text-transform:uppercase; color:var(--cafe); display:block; margin-bottom:0.3rem; }
+    .img-popup-nombre { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--blanco); margin-bottom:1rem; line-height:1.2; }
+    .img-popup-btn { display:flex; align-items:center; justify-content:center; gap:0.5rem; background:var(--cafe); color:var(--negro); padding:0.75rem; font-size:0.67rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; text-decoration:none; transition:background 0.2s; }
+    .img-popup-btn:hover { background:var(--cafe-claro); }
+    .modal-empty { text-align:center; padding:4rem; color:rgba(255,255,255,0.3); font-size:0.85rem; }
+    .modal-count { font-size:0.65rem; color:rgba(255,255,255,0.4); letter-spacing:0.1em; }
+    @media(max-width:700px) { .modal-items { grid-template-columns:1fr; } .modal-head,.modal-body { padding-left:1.5rem; padding-right:1.5rem; } }
+    @media(max-width:500px) { .modal-items { grid-template-columns:1fr; } }
+    .float-wa:hover { transform:scale(1.12); }
+    .float-wa svg { width:26px; height:26px; fill:white; }
+    @keyframes waPulse { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.38)} 50%{box-shadow:0 4px 32px rgba(37,211,102,0.6)} }
+
+    /* RESPONSIVE */
+    @media(max-width:900px) {
+      .nav-links { display:none; }
+      .nav-hamburger { display:flex; }
+      .nosotros-grid { grid-template-columns:1fr; gap:3rem; }
+      .producto-grid { grid-template-columns:repeat(2,1fr); }
+      .envios-cards { grid-template-columns:1fr; }
+      .catalogo-section, #nosotros, #envios, #contacto { padding:5rem 5%; }
+    }
+    @media(max-width:580px) {
+      .producto-grid { grid-template-columns:1fr; }
+      .hero-line { display:none; }
+      .contacto-datos { flex-direction:column; gap:1.5rem; }
+      .footer-inner { flex-direction:column; text-align:center; }
+      .stats { grid-template-columns:1fr 1fr; }
+    }
+
+    /* ── CARRITO ── */
+    .cart-btn {
+      position:relative; background:none; border:none; cursor:pointer;
+      color:var(--blanco); padding:4px 8px; display:flex; align-items:center; gap:6px;
+      font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; font-family:'Poppins',sans-serif;
+      transition:color 0.3s;
+    }
+    .cart-btn:hover { color:var(--cafe-claro); }
+    .cart-btn svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .cart-count {
+      position:absolute; top:-6px; right:-4px;
+      background:var(--cafe); color:var(--negro); font-size:0.55rem; font-weight:700;
+      width:16px; height:16px; border-radius:50%; display:none; align-items:center; justify-content:center; line-height:1;
+    }
+    .cart-count.visible { display:flex; }
+
+    /* Sidebar carrito */
+    .cart-sidebar {
+      position:fixed; top:0; right:0; width:420px; max-width:100vw; height:100vh;
+      background:var(--carbon); z-index:4000; display:flex; flex-direction:column;
+      transform:translateX(100%); transition:transform 0.38s cubic-bezier(0.4,0,0.2,1);
+      border-left:1px solid rgba(155,123,82,0.18);
+    }
+    .cart-sidebar.open { transform:translateX(0); }
+    .cart-overlay {
+      position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:3999;
+      opacity:0; pointer-events:none; transition:opacity 0.3s;
+    }
+    .cart-overlay.open { opacity:1; pointer-events:auto; }
+
+    .cart-header {
+      padding:1.5rem 1.8rem; border-bottom:1px solid rgba(155,123,82,0.15);
+      display:flex; justify-content:space-between; align-items:center; flex-shrink:0;
+    }
+    .cart-header-title { font-family:'Playfair Display',serif; font-size:1.35rem; font-weight:700; }
+    .cart-header-sub { font-size:0.6rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--cafe); margin-top:2px; }
+    .cart-close { background:none; border:1px solid rgba(255,255,255,0.18); color:var(--blanco); width:36px; height:36px; font-size:1.3rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s; line-height:1; }
+    .cart-close:hover { border-color:var(--cafe); color:var(--cafe); }
+
+    .cart-items { flex:1; overflow-y:auto; padding:1.2rem 1.8rem; }
+    .cart-empty { text-align:center; padding:4rem 1rem; color:rgba(255,255,255,0.32); }
+    .cart-empty-icon { font-size:3rem; display:block; margin-bottom:1rem; }
+    .cart-empty-txt { font-size:0.82rem; }
+
+    .cart-item {
+      display:flex; gap:1rem; padding:1rem 0; border-bottom:1px solid rgba(255,255,255,0.06);
+      align-items:flex-start;
+    }
+    .cart-item-img {
+      width:62px; height:82px; object-fit:cover; flex-shrink:0;
+      background:var(--grafito);
+    }
+    .cart-item-img-ph { width:62px; height:82px; flex-shrink:0; background:var(--grafito); display:flex; align-items:center; justify-content:center; font-size:1.5rem; }
+    .cart-item-info { flex:1; min-width:0; }
+    .cart-item-brand { font-size:0.55rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--cafe); display:block; margin-bottom:2px; }
+    .cart-item-name { font-family:'Playfair Display',serif; font-size:0.95rem; color:var(--blanco); line-height:1.3; margin-bottom:6px; }
+    .cart-item-price { font-size:0.8rem; color:var(--cafe-claro); font-family:'Playfair Display',serif; }
+    .cart-item-actions { display:flex; align-items:center; gap:0; margin-top:8px; }
+    .qty-btn { background:var(--grafito); border:1px solid rgba(155,123,82,0.25); color:var(--blanco); width:28px; height:28px; cursor:pointer; font-size:1rem; display:flex; align-items:center; justify-content:center; transition:background 0.2s; line-height:1; }
+    .qty-btn:hover { background:var(--cafe); color:var(--negro); }
+    .qty-val { background:rgba(155,123,82,0.08); border-top:1px solid rgba(155,123,82,0.25); border-bottom:1px solid rgba(155,123,82,0.25); color:var(--blanco); width:36px; height:28px; display:flex; align-items:center; justify-content:center; font-size:0.82rem; font-weight:600; }
+    .cart-item-remove { background:none; border:none; color:rgba(255,255,255,0.28); cursor:pointer; font-size:1.1rem; padding:0 0 0 10px; transition:color 0.2s; margin-left:auto; }
+    .cart-item-remove:hover { color:#ff4d4d; }
+
+    .cart-footer { padding:1.4rem 1.8rem; border-top:1px solid rgba(155,123,82,0.15); flex-shrink:0; background:var(--carbon); }
+    .cart-total-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2rem; }
+    .cart-total-label { font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(255,255,255,0.55); }
+    .cart-total-val { font-family:'Playfair Display',serif; font-size:1.35rem; color:var(--cafe-claro); }
+    .cart-checkout-btn { width:100%; padding:1rem; background:var(--cafe); color:var(--negro); border:none; cursor:pointer; font-family:'Poppins',sans-serif; font-size:0.7rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; transition:background 0.3s; }
+    .cart-checkout-btn:hover { background:var(--cafe-claro); }
+    .cart-checkout-btn:disabled { opacity:0.4; cursor:default; }
+    .cart-note { font-size:0.6rem; color:rgba(255,255,255,0.3); text-align:center; margin-top:0.75rem; letter-spacing:0.05em; }
+
+    /* ── CHECKOUT MODAL ── */
+    .checkout-overlay {
+      display:none; position:fixed; inset:0; background:rgba(0,0,0,0.94);
+      z-index:5000; align-items:center; justify-content:center; padding:1rem;
+    }
+    .checkout-overlay.open { display:flex; }
+    .checkout-box {
+      background:var(--carbon); width:100%; max-width:520px;
+      border:1px solid rgba(155,123,82,0.22); position:relative; max-height:92vh; overflow-y:auto;
+    }
+    .checkout-head {
+      padding:1.8rem 2.2rem 1.4rem; border-bottom:1px solid rgba(155,123,82,0.15);
+      display:flex; justify-content:space-between; align-items:flex-start; position:sticky; top:0; background:var(--carbon); z-index:2;
+    }
+    .checkout-step-label { font-size:0.58rem; letter-spacing:0.38em; text-transform:uppercase; color:var(--cafe); margin-bottom:4px; display:block; }
+    .checkout-title { font-family:'Playfair Display',serif; font-size:1.45rem; font-weight:700; }
+    .checkout-body { padding:2rem 2.2rem; }
+
+    /* Steps indicator */
+    .steps-bar { display:flex; gap:0; margin-bottom:2rem; }
+    .step-dot { flex:1; height:3px; background:rgba(155,123,82,0.2); transition:background 0.3s; }
+    .step-dot.active { background:var(--cafe); }
+
+    /* Form */
+    .form-group { margin-bottom:1.3rem; }
+    .form-label { display:block; font-size:0.6rem; letter-spacing:0.28em; text-transform:uppercase; color:rgba(255,255,255,0.55); margin-bottom:0.5rem; }
+    .form-input {
+      width:100%; padding:0.9rem 1.1rem; background:var(--grafito);
+      border:1px solid rgba(155,123,82,0.2); color:var(--blanco);
+      font-family:'Poppins',sans-serif; font-size:0.88rem; outline:none; transition:border-color 0.3s;
+    }
+    .form-input:focus { border-color:var(--cafe); }
+    .form-input::placeholder { color:rgba(255,255,255,0.28); }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .form-btn { width:100%; padding:1.05rem; background:var(--cafe); color:var(--negro); border:none; cursor:pointer; font-family:'Poppins',sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; transition:background 0.3s; margin-top:0.5rem; }
+    .form-btn:hover { background:var(--cafe-claro); }
+    .form-btn-sec { width:100%; padding:0.9rem; background:transparent; color:rgba(255,255,255,0.55); border:1px solid rgba(255,255,255,0.18); cursor:pointer; font-family:'Poppins',sans-serif; font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; transition:all 0.3s; margin-top:0.7rem; }
+    .form-btn-sec:hover { border-color:var(--cafe); color:var(--cafe); }
+
+    /* Resumen pedido */
+    .order-summary { background:var(--grafito); padding:1.2rem; margin-bottom:1.5rem; border:1px solid rgba(155,123,82,0.12); }
+    .order-summary-title { font-size:0.6rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--cafe); margin-bottom:1rem; display:block; }
+    .order-summary-item { display:flex; justify-content:space-between; font-size:0.8rem; padding:0.35rem 0; border-bottom:1px solid rgba(255,255,255,0.05); }
+    .order-summary-item:last-child { border-bottom:none; }
+    .order-summary-total { display:flex; justify-content:space-between; margin-top:0.9rem; padding-top:0.9rem; border-top:1px solid rgba(155,123,82,0.18); font-family:'Playfair Display',serif; }
+    .order-summary-total span:last-child { color:var(--cafe-claro); font-size:1.1rem; }
+
+    /* Nequi step */
+    .nequi-card { background:var(--grafito); border:1px solid rgba(155,123,82,0.18); padding:2rem; text-align:center; margin-bottom:1.5rem; }
+    .nequi-logo { font-size:2.5rem; display:block; margin-bottom:0.8rem; }
+    .nequi-num { font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--cafe-claro); letter-spacing:0.08em; margin:0.5rem 0; }
+    .nequi-name { font-size:0.75rem; color:rgba(255,255,255,0.55); letter-spacing:0.1em; }
+    .nequi-amount { background:rgba(155,123,82,0.12); border:1px solid rgba(155,123,82,0.28); padding:1rem; margin:1.2rem 0 0; }
+    .nequi-amount-label { font-size:0.58rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--cafe); display:block; margin-bottom:4px; }
+    .nequi-amount-val { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--blanco); }
+    .nequi-steps { margin:1.5rem 0; }
+    .nequi-step-item { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1rem; text-align:left; }
+    .nequi-step-num { background:var(--cafe); color:var(--negro); width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.65rem; font-weight:700; flex-shrink:0; }
+    .nequi-step-txt { font-size:0.8rem; color:rgba(255,255,255,0.72); line-height:1.55; }
+    .nequi-step-txt strong { color:var(--blanco); }
+    .btn-wa-confirm { display:flex; align-items:center; justify-content:center; gap:0.6rem; width:100%; padding:1.1rem; background:#25D366; color:#fff; border:none; cursor:pointer; font-family:'Poppins',sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; transition:background 0.3s; }
+    .btn-wa-confirm:hover { background:#1ebe5d; }
+
+    @media(max-width:480px) {
+      .cart-sidebar { width:100vw; }
+      .form-row { grid-template-columns:1fr; }
+      .checkout-body,.checkout-head { padding-left:1.4rem; padding-right:1.4rem; }
+      .nequi-num { font-size:1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#inicio" class="nav-logo">Fragancias <span>SK</span></a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#hombre">Hombre</a></li>
+    <li><a href="#mujer">Mujer</a></li>
+    <li><a href="#envios">Envíos</a></li>
+    <li><a href="#contacto" class="nav-cta">Contactar</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:0.6rem;">
+    <button class="cart-btn" id="cartHamBtn" onclick="abrirCarrito()" aria-label="Ver carrito">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="cart-count" id="cartCountMob">0</span>
+    </button>
+    <button class="nav-hamburger" id="ham" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="nav-mobile" id="navMob">
+  <button class="nav-mobile-close" id="navClose">×</button>
+  <a href="#nosotros">Nosotros</a>
+  <a href="#hombre">Hombre</a>
+  <a href="#mujer">Mujer</a>
+  <a href="#envios">Envíos</a>
+  <a href="#contacto">Contactar</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+  <div class="hero-line hero-line-l"></div>
+  <div class="hero-line hero-line-r"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Medellín, Colombia &nbsp;·&nbsp; Envíos nacionales</span>
+    <h1 class="hero-titulo">Fragancias <em>SK</em></h1>
+    <p class="hero-slogan">Huele a quien quieres ser</p>
+    <div class="hero-ctas">
+      <a href="#mujer" class="btn-cafe">Ver Colección</a>
+      <a href="https://wa.me/573053643196?text=Hola%20Fragancias%20SK%2C%20quiero%20conocer%20sus%20fragancias" class="btn-outline" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-mouse"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- CATÁLOGO HOMBRE -->
+<section id="hombre" class="catalogo-section" style="background:var(--carbon);">
+  <div class="catalogo-header reveal">
+    <span class="label">Colección</span>
+    <h2 class="titulo">Para <em>Él</em></h2>
+    <div class="divider divider-c"></div>
+    <p>Aromas que marcan presencia, carácter y distinción masculina.</p>
+  </div>
+  <div class="producto-grid stagger" id="gridHombre">
+
+    <!-- Bleu de Chanel -->
+    <div class="producto-card">
+      <div class="producto-img">
+        <img src="https://wsrv.nl/?url=fimgs.net/mdimg/perfume/375x500.9099.jpg" alt="Bleu de Chanel" loading="lazy">
+        <div class="prod-overlay"></div>
+      </div>
+      <div class="producto-info">
+        <p class="prod-nombre" style="cursor:pointer" onclick="verImagen('Bleu de Chanel','Chanel','https://fimgs.net/mdimg/perfume/375x500.9099.jpg')">Bleu de Chanel</p>
+        <p class="prod-ml">Chanel · EDP</p>
+        <div class="prod-footer">
+          <span class="prod-precio">$[PRECIO]</span>
+          <button class="prod-btn" onclick="agregarAlCarrito('Bleu de Chanel','Chanel','https://fimgs.net/mdimg/perfume/375x500.9099.jpg',0)">+ Carrito</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Acqua di Giò - Armani -->
+    <div class="producto-card">
+      <div class="producto-img">
+        <img src="https://wsrv.nl/?url=fimgs.net/mdimg/perfume/375x500.410.jpg" alt="Acqua di Giò" loading="lazy">
+        <div class="prod-overlay"></div>
+      </div>
+      <div class="producto-info">
+        <p class="prod-nombre" style="cursor:pointer" onclick="verImagen('Acqua di Giò','Giorgio Armani','https://fimgs.net/mdimg/perfume/375x500.410.jpg')">Acqua di Giò</p>
+        <p class="prod-ml">Giorgio Armani · EDP</p>
+        <div class="prod-footer">
+          <span class="prod-precio">$[PRECIO]</span>
+          <button class="prod-btn" onclick="agregarAlCarrito('Acqua di Giò','Giorgio Armani','https://fimgs.net/mdimg/perfume/375x500.410.jpg',0)">+ Carrito</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bad Boy - Carolina Herrera -->
+    <div class="producto-card">
+      <div class="producto-img">
+        <img src="https://wsrv.nl/?url=fimgs.net/mdimg/perfume/375x500.55449.jpg" alt="Bad Boy" loading="lazy">
+        <div class="prod-overlay"></div>
+      </div>
+      <div class="producto-info">
+        <p class="prod-nombre" style="cursor:pointer" onclick="verImagen('Bad Boy','Carolina Herrera','https://fimgs.net/mdimg/perfume/375x500.55449.jpg')">Bad Boy</p>
+        <p class="prod-ml">Carolina Herrera · EDT</p>
+        <div class="prod-footer">
+          <span class="prod-precio">$[PRECIO]</span>
+          <button class="prod-btn" onclick="agregarAlCarrito('Bad Boy','Carolina Herrera','https://fimgs.net/mdimg/perfume/375x500.55449.jpg',0)">+ Carrito</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 212 VIP Men - Carolina Herrera (oculto por defecto) -->
+    <div class="producto-card prod-extra" style="display:none">
+      <div class="producto-img">
+        <img src="https://wsrv.nl/?url=fimgs.net/mdimg/perfume/375x500.12865.jpg" alt="212 VIP Men" loading="lazy">
+        <div class="prod-overlay"></div>
+      </div>
+      <div class="producto-info">
+        <p class="prod-nombre" style="cursor:pointer" onclick="verImagen('212 VIP Men','Carolina Herrera','https://fimgs.net/mdimg/perfume/375x500.12865.jpg')">212 VIP Men</p>
+        <p class="prod-ml">Carolina Herrera · EDT</p>
+        <div class="prod-footer">
+          <span class="prod-precio">$[PRECIO]</span>
+          <button class="prod-btn" onclick="agregarAlCarrito('212 VIP Men','Carolina Herrera','https://fimgs.net/mdimg/perfume/375x500.12865.jpg',0)">+ Carrito</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aventus - Creed (oculto por defecto) -->
+    <div class="producto-card prod-extra" style="display:none">
+      <div class="producto-img">
+        <img src="https://wsrv.nl/?url=fimgs.net/mdimg/perfume/375x500.9828.jpg" alt="Aventus" loading="lazy">
+        <div class="prod-overlay"></div>
+      </div>
+      <div class="producto-info">
+        <p class="prod-nombre" style="cursor:pointer" onclick="verImagen('Aventus','Creed','https://fimgs.net/mdimg/perfume/375x500.9828.jpg')">Aventus</p>
+        <p class="prod-ml">Creed · EDP</p>
+        <div class="prod-footer">
+          <span class="prod-precio">$[PRECIO]</span>
+          <button class="prod-btn" onclick="agregarAlCarrito('Aventus','Creed','https://fimgs.net/mdimg/perfume/375x500.9828.jpg',0)">+ Carrito</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bvlgari Man In Black (oculto por defecto) -->
+    <div class="producto-card prod-extra" style="display:none">
+      <div class="producto-img">
+        <img src="https://wsrv.nl/?url=fimgs.net/mdimg/perfume/375x500.26358.jpg" alt="Man In Black" loading="lazy">
+        <div class="prod-overlay"></div>
+      </div>
+      <div class="producto-info">
+        <p class="prod-nombre" style="cursor:pointer" onclick="verImagen('Man In Black','Bvlgari','https://fimgs.net/mdimg/perfume/375x500.26358.jpg')">Man In Black</p>
+        <p class="prod-ml">Bvlgari · EDP</p>
+        <div class="prod-footer">
+          <span class="prod-precio">$[PRECIO]</span>
+          <button class="prod-btn" onclick="agregarAlCarrito('Man In Black','Bvlgari','https://fimgs.net/mdimg/perfume/375x500.26358.jpg',0)">+ Carrito</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="catalogo-cta reveal" style="display:flex;flex-direction:column;align-items:center;gap:1rem;">
+    <button id="verMasHombre" onclick="toggleExtra('Hombre')" class="btn-outline" style="cursor:pointer;border-width:1px;">Ver 3 más ↓</button>
+    <button onclick="abrirModal()" class="btn-cafe" style="cursor:pointer;border:none;">Ver toda la colección · 243 fragancias →</button>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- CATÁLOGO MUJER -->
+<section id="mujer" class="catalogo-section" style="background:var(--negro);">
+  <div class="catalogo-header reveal">
+    <span class="label">Colección</span>
+    <h2 class="titulo">Para <em>Ella</em></h2>
+    <div class="divider divider-c"></div>
+    <p>Fragancias que expresan la fuerza, delicadeza y misterio de la mujer.</p>
+  </div>
+  <div class="producto-grid stagger" id="gridMujer">
+
+    <div class="producto-card">
+      <div class="producto-img">
+        <div class="prod-placeholder" style="background:linear-gradient(135deg,#1a0f08 0%,#2d1a0d 60%,#1a0f08 100%)">
+          <span class="prod-icon">🌹</span>
+          <span class="prod-ph-text">[Agrega imagen del producto]</span>
+        </div>
+        <div class="prod-overlay"></div>
+      </div>
+      <div class="producto-info">
+        <p class="prod-nombre">[NOMBRE PERFUME MUJER 1]</p>
+        <p class="prod-ml">[ML] ml</p>
+        <div class="prod-footer">
+          <span class="prod-precio">$[PRECIO]</span>
+          <a href="https://wa.me/573053643196?text=Hola%2C%20me%20interesa%20un%20perfume%20de%20mujer" class="prod-btn" target="_blank" rel="noopener">Pedir ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="producto-card">
+      <div class="producto-img">
+        <div class="prod-placeholder" style="background:linear-gradient(135deg,#100c14 0%,#1e1228 60%,#100c14 100%)">
+          <span class="prod-icon">🌸</span>
+          <span class="prod-ph-text">[Agrega imagen del producto]</span>
+        </div>
+        <div class="prod-overlay"></div>
+      </div>
+      <div class="producto-info">
+        <p class="prod-nombre">[NOMBRE PERFUME MUJER 2]</p>
+        <p class="prod-ml">[ML] ml</p>
+        <div class="prod-footer">
+          <span class="prod-precio">$[PRECIO]</span>
+          <a href="https://wa.me/573053643196?text=Hola%2C%20me%20interesa%20un%20perfume%20de%20mujer" class="prod-btn" target="_blank" rel="noopener">Pedir ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="producto-card">
+      <div class="producto-img">
+        <div class="prod-placeholder" style="background:linear-gradient(135deg,#0d1210 0%,#162018 60%,#0d1210 100%)">
+          <span class="prod-icon">🌿</span>
+          <span class="prod-ph-text">[Agrega imagen del producto]</span>
+        </div>
+        <div class="prod-overlay"></div>
+      </div>
+      <div class="producto-info">
+        <p class="prod-nombre">[NOMBRE PERFUME MUJER 3]</p>
+        <p class="prod-ml">[ML] ml</p>
+        <div class="prod-footer">
+          <span class="prod-precio">$[PRECIO]</span>
+          <a href="https://wa.me/573053643196?text=Hola%2C%20me%20interesa%20un%20perfume%20de%20mujer" class="prod-btn" target="_blank" rel="noopener">Pedir ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="producto-card prod-extra" style="display:none">
+      <div class="producto-img">
+        <div class="prod-placeholder" style="background:linear-gradient(135deg,#14080a 0%,#24101a 60%,#14080a 100%)">
+          <span class="prod-icon">💐</span>
+          <span class="prod-ph-text">[Agrega imagen del producto]</span>
+        </div>
+        <div class="prod-overlay"></div>
+      </div>
+      <div class="producto-info">
+        <p class="prod-nombre">[NOMBRE PERFUME MUJER 4]</p>
+        <p class="prod-ml">[ML] ml</p>
+        <div class="prod-footer">
+          <span class="prod-precio">$[PRECIO]</span>
+          <a href="https://wa.me/573053643196?text=Hola%2C%20me%20interesa%20un%20perfume%20de%20mujer" class="prod-btn" target="_blank" rel="noopener">Pedir ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="producto-card prod-extra" style="display:none">
+      <div class="producto-img">
+        <div class="prod-placeholder" style="background:linear-gradient(135deg,#0f0d08 0%,#1e1a10 60%,#0f0d08 100%)">
+          <span class="prod-icon">✨</span>
+          <span class="prod-ph-text">[Agrega imagen del producto]</span>
+        </div>
+        <div class="prod-overlay"></div>
+      </div>
+      <div class="producto-info">
+        <p class="prod-nombre">[NOMBRE PERFUME MUJER 5]</p>
+        <p class="prod-ml">[ML] ml</p>
+        <div class="prod-footer">
+          <span class="prod-precio">$[PRECIO]</span>
+          <a href="https://wa.me/573053643196?text=Hola%2C%20me%20interesa%20un%20perfume%20de%20mujer" class="prod-btn" target="_blank" rel="noopener">Pedir ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="producto-card prod-extra" style="display:none">
+      <div class="producto-img">
+        <div class="prod-placeholder" style="background:linear-gradient(135deg,#110a14 0%,#1c1022 60%,#110a14 100%)">
+          <span class="prod-icon">🌙</span>
+          <span class="prod-ph-text">[Agrega imagen del producto]</span>
+        </div>
+        <div class="prod-overlay"></div>
+      </div>
+      <div class="producto-info">
+        <p class="prod-nombre">[NOMBRE PERFUME MUJER 6]</p>
+        <p class="prod-ml">[ML] ml</p>
+        <div class="prod-footer">
+          <span class="prod-precio">$[PRECIO]</span>
+          <a href="https://wa.me/573053643196?text=Hola%2C%20me%20interesa%20un%20perfume%20de%20mujer" class="prod-btn" target="_blank" rel="noopener">Pedir ↗</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="catalogo-cta reveal" style="display:flex;flex-direction:column;align-items:center;gap:1rem;">
+    <button id="verMasMujer" onclick="toggleExtra('Mujer')" class="btn-outline" style="cursor:pointer;border-width:1px;">Ver 3 más ↓</button>
+    <a href="https://wa.me/573053643196?text=Hola%2C%20quiero%20ver%20el%20cat%C3%A1logo%20completo%20de%20perfumes%20para%20mujer" class="btn-cafe" target="_blank" rel="noopener">Ver catálogo completo →</a>
+  </div>
+</section>
+
+<!-- MODAL COLECCIÓN COMPLETA HOMBRE -->
+<div class="modal-overlay" id="modalHombre">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-head-top">
+        <div>
+          <p class="modal-titulo">Colección Hombre</p>
+          <span class="modal-subtitulo">243 fragancias disponibles · Fragancias SK</span>
+        </div>
+        <button class="modal-close-btn" onclick="cerrarModal()" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-search-row">
+        <input type="text" class="modal-search" id="buscadorHombre" placeholder="Buscar por nombre o marca..." oninput="filtrarPerfumes(this.value)">
+        <span class="modal-count" id="contadorResultados">243 fragancias</span>
+      </div>
+    </div>
+    <div class="modal-body" id="cuerpoModal"></div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="nosotros-grid">
+    <div class="reveal-l">
+      <span class="label">Nuestra historia</span>
+      <h2 class="titulo">Fragancias que <em>cuentan</em> quién eres</h2>
+      <div class="divider"></div>
+      <p class="nosotros-p">En Fragancias SK creemos que cada aroma es una declaración. No vendemos perfumes — ofrecemos la posibilidad de reinventarte con un solo gesto.</p>
+      <p class="nosotros-p">Somos un negocio nacido en Medellín con el propósito de acercar fragancias de alta calidad a cada rincón de Colombia, con la atención personalizada que mereces.</p>
+      <div class="stats stagger">
+        <div class="stat">
+          <span class="stat-n counter" data-target="243">0</span>
+          <span class="stat-l">Fragancias disponibles</span>
+        </div>
+        <div class="stat">
+          <span class="stat-n">32+</span>
+          <span class="stat-l">Departamentos con envío</span>
+        </div>
+        <div class="stat">
+          <span class="stat-n">♀ ♂</span>
+          <span class="stat-l">Mujer y hombre</span>
+        </div>
+        <div class="stat">
+          <span class="stat-n">24/7</span>
+          <span class="stat-l">Atención WhatsApp</span>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-r">
+      <div class="quote-card">
+        <p class="quote-text">Una fragancia es el recuerdo más íntimo que podemos dejar en los demás.</p>
+        <p class="quote-author">— Fragancias SK</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ENVÍOS -->
+<section id="envios">
+  <div class="envios-inner">
+    <div class="reveal">
+      <span class="label">Cobertura</span>
+      <h2 class="titulo">Llevamos tu fragancia <em>a donde estés</em></h2>
+      <div class="divider divider-c"></div>
+    </div>
+    <div class="envios-cards stagger">
+      <div class="envio-card">
+        <span class="envio-icon">📍</span>
+        <h3 class="envio-titulo">Medellín</h3>
+        <p class="envio-desc">Domicilio directo en Medellín y el Área Metropolitana. Rápido y seguro.</p>
+      </div>
+      <div class="envio-card">
+        <span class="envio-icon">📦</span>
+        <h3 class="envio-titulo">Envíos nacionales</h3>
+        <p class="envio-desc">Hacemos envíos a todo Colombia. Tu fragancia llega empacada con el cuidado que merece.</p>
+      </div>
+      <div class="envio-card">
+        <span class="envio-icon">💬</span>
+        <h3 class="envio-titulo">Pedido por WhatsApp</h3>
+        <p class="envio-desc">Escríbenos, elige tu fragancia y coordina tu envío. Simple, rápido y con atención personalizada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contacto-inner reveal">
+    <span class="label">Contáctanos</span>
+    <h2 class="contacto-titulo">¿Lista para <em>reinventarte</em>?</h2>
+    <p class="contacto-desc">Escríbenos por WhatsApp y te ayudamos a encontrar la fragancia perfecta. Síguenos en Instagram para ver novedades y lanzamientos.</p>
+    <div class="contacto-btns">
+      <a href="https://wa.me/573053643196?text=Hola%20Fragancias%20SK%2C%20quiero%20conocer%20m%C3%A1s%20sobre%20sus%20fragancias" class="btn-wa" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Escribir al WhatsApp
+      </a>
+      <a href="https://www.instagram.com/fragancias.sk?igsh=cWhqbmduanB1d2Qy" class="btn-ig" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Seguir en Instagram
+      </a>
+    </div>
+    <div class="contacto-datos">
+      <div>
+        <span class="dato-label">WhatsApp</span>
+        <span class="dato-val">305 364 3196</span>
+      </div>
+      <div>
+        <span class="dato-label">Instagram</span>
+        <span class="dato-val">@fragancias.sk</span>
+      </div>
+      <div>
+        <span class="dato-label">Ubicación</span>
+        <span class="dato-val">Medellín, Colombia</span>
+      </div>
+      <div>
+        <span class="dato-label">Envíos</span>
+        <span class="dato-val">Todo el país</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="#inicio" class="footer-logo">Fragancias <span>SK</span></a>
+    <p class="footer-copy">© 2026 Fragancias SK · Medellín, Colombia</p>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/fragancias.sk?igsh=cWhqbmduanB1d2Qy" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/573053643196" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<!-- IMAGE POPUP -->
+<div class="img-popup-overlay" id="imgPopup">
+  <div class="img-popup-box">
+    <button class="img-popup-close" onclick="cerrarImagen()" aria-label="Cerrar">×</button>
+    <img class="img-popup-img" id="imgPopupImg" src="" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <div class="img-popup-img-error" id="imgPopupError" style="display:none">🌿</div>
+    <div class="img-popup-info">
+      <span class="img-popup-marca" id="imgPopupMarca"></span>
+      <p class="img-popup-nombre" id="imgPopupNombre"></p>
+      <button class="img-popup-btn" id="imgPopupBtn" onclick="agregarDesdePopup()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Agregar al carrito
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     CARRITO LATERAL
+══════════════════════════════════════ -->
+<div class="cart-overlay" id="cartOverlay" onclick="cerrarCarrito()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <div>
+      <p class="cart-header-title">Tu Carrito</p>
+      <p class="cart-header-sub">Fragancias SK</p>
+    </div>
+    <button class="cart-close" onclick="cerrarCarrito()" aria-label="Cerrar carrito">×</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <span class="cart-empty-icon">🛍️</span>
+      <p class="cart-empty-txt">Tu carrito está vacío.<br>Agrega una fragancia para comenzar.</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-val" id="cartTotal">$0</span>
+    </div>
+    <button class="cart-checkout-btn" id="cartCheckoutBtn" onclick="irCheckout()" disabled>Proceder al pago</button>
+    <p class="cart-note">Pago seguro por Nequi · Envíos a todo Colombia</p>
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════════
+     CHECKOUT MODAL — 2 pasos
+══════════════════════════════════════ -->
+<div class="checkout-overlay" id="checkoutOverlay">
+  <div class="checkout-box">
+
+    <!-- PASO 1: Datos del cliente -->
+    <div id="checkoutStep1">
+      <div class="checkout-head">
+        <div>
+          <span class="checkout-step-label">Paso 1 de 2</span>
+          <p class="checkout-title">Tus datos</p>
+        </div>
+        <button class="cart-close" onclick="cerrarCheckout()" aria-label="Cerrar">×</button>
+      </div>
+      <div class="checkout-body">
+        <div class="steps-bar">
+          <div class="step-dot active"></div>
+          <div class="step-dot"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nombre completo *</label>
+          <input type="text" class="form-input" id="ckNombre" placeholder="Tu nombre y apellido" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">WhatsApp *</label>
+          <input type="tel" class="form-input" id="ckTel" placeholder="3XX XXX XXXX" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ciudad y dirección de entrega *</label>
+          <input type="text" class="form-input" id="ckDir" placeholder="Ej: Medellín, Cra 45 #78-20" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notas adicionales (opcional)</label>
+          <input type="text" class="form-input" id="ckNotas" placeholder="Indicaciones del barrio, piso, etc.">
+        </div>
+        <div class="order-summary">
+          <span class="order-summary-title">Resumen del pedido</span>
+          <div id="ckResumenItems"></div>
+          <div class="order-summary-total">
+            <span>Total</span>
+            <span id="ckResumenTotal">$0</span>
+          </div>
+        </div>
+        <button class="form-btn" onclick="irPasoNequi()">Continuar al pago →</button>
+        <button class="form-btn-sec" onclick="cerrarCheckout()">← Volver al carrito</button>
+      </div>
+    </div>
+
+    <!-- PASO 2: Pago por Nequi -->
+    <div id="checkoutStep2" style="display:none">
+      <div class="checkout-head">
+        <div>
+          <span class="checkout-step-label">Paso 2 de 2</span>
+          <p class="checkout-title">Pagar por Nequi</p>
+        </div>
+        <button class="cart-close" onclick="cerrarCheckout()" aria-label="Cerrar">×</button>
+      </div>
+      <div class="checkout-body">
+        <div class="steps-bar">
+          <div class="step-dot active"></div>
+          <div class="step-dot active"></div>
+        </div>
+        <div class="nequi-card">
+          <span class="nequi-logo">💜</span>
+          <p style="font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:4px;">Número Nequi</p>
+          <p class="nequi-num">305 364 3196</p>
+          <p class="nequi-name">Fragancias SK</p>
+          <div class="nequi-amount">
+            <span class="nequi-amount-label">Monto exacto a enviar</span>
+            <p class="nequi-amount-val" id="nequiMonto">$0</p>
+          </div>
+        </div>
+        <div class="nequi-steps">
+          <div class="nequi-step-item">
+            <span class="nequi-step-num">1</span>
+            <p class="nequi-step-txt">Abre tu app Nequi y selecciona <strong>"Enviar dinero"</strong></p>
+          </div>
+          <div class="nequi-step-item">
+            <span class="nequi-step-num">2</span>
+            <p class="nequi-step-txt">Ingresa el número <strong>305 364 3196</strong> y el monto exacto indicado arriba</p>
+          </div>
+          <div class="nequi-step-item">
+            <span class="nequi-step-num">3</span>
+            <p class="nequi-step-txt">Pulsa <strong>"Confirmar pedido por WhatsApp"</strong> abajo para enviarnos el comprobante y los detalles del envío</p>
+          </div>
+        </div>
+        <button class="btn-wa-confirm" id="btnConfirmarWa">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Confirmar pedido por WhatsApp
+        </button>
+        <button class="form-btn-sec" onclick="volverPaso1()" style="margin-top:0.6rem">← Volver y editar datos</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/573053643196?text=Hola%20Fragancias%20SK%2C%20quiero%20conocer%20sus%20fragancias" class="float-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Activa animaciones solo cuando JS está disponible
+  document.documentElement.classList.add('js-ready');
+
+  // NAV SCROLL
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+
+  // HAMBURGER
+  const ham = document.getElementById('ham');
+  const navMob = document.getElementById('navMob');
+  const navClose = document.getElementById('navClose');
+  ham.addEventListener('click', () => navMob.classList.add('open'));
+  navClose.addEventListener('click', () => navMob.classList.remove('open'));
+  navMob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMob.classList.remove('open')));
+
+  // INTERSECTION OBSERVER — reveal + stagger
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal, .reveal-l, .reveal-r, .stagger').forEach(el => io.observe(el));
+
+  // COUNTERS
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = +el.dataset.target;
+      let current = 0;
+      const step = target / (1800 / 16);
+      const t = setInterval(() => {
+        current += step;
+        if (current >= target) { el.textContent = '+' + target; clearInterval(t); }
+        else { el.textContent = '+' + Math.floor(current); }
+      }, 16);
+      cio.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.counter').forEach(el => cio.observe(el));
+
+  // 243 PERFUMES CON IMAGEN OFICIAL (Fragrantica)
+  const perfumesHombre = [
+    // GIORGIO ARMANI
+    {b:'Giorgio Armani',n:'Acqua di Giò Absolu',i:'https://fimgs.net/mdimg/perfume/375x500.48138.jpg'},
+    {b:'Giorgio Armani',n:'Acqua di Giò',i:'https://fimgs.net/mdimg/perfume/375x500.410.jpg'},
+    {b:'Giorgio Armani',n:'Acqua di Giò Profumo',i:'https://fimgs.net/mdimg/perfume/375x500.29727.jpg'},
+    {b:'Giorgio Armani',n:'Acqua di Giò Profondo',i:'https://fimgs.net/mdimg/perfume/375x500.59532.jpg'},
+    {b:'Giorgio Armani',n:'Emporio Armani Stronger With You',i:'https://fimgs.net/mdimg/perfume/375x500.45258.jpg'},
+    {b:'Giorgio Armani',n:'Armani Code',i:'https://fimgs.net/mdimg/perfume/375x500.412.jpg'},
+    // AFNAN
+    {b:'Afnan',n:'9pm',i:'https://fimgs.net/mdimg/perfume/375x500.65414.jpg'},
+    {b:'Afnan',n:'9 PM Rebel',i:'https://fimgs.net/mdimg/perfume/375x500.99238.jpg'},
+    // ARMAF
+    {b:'Armaf',n:'Club de Nuit Intense Man',i:'https://fimgs.net/mdimg/perfume/375x500.34696.jpg'},
+    {b:'Armaf',n:'Club De Nuit Lionheart Man',i:'https://fimgs.net/mdimg/perfume/375x500.102026.jpg'},
+    {b:'Armaf',n:'Club de Nuit Untold',i:'https://fimgs.net/mdimg/perfume/375x500.78476.jpg'},
+    {b:'Armaf',n:'Odyssey Dubai Chocolat',i:'https://fimgs.net/mdimg/perfume/375x500.102117.jpg'},
+    {b:'Armaf',n:'Odyssey Limoni Fresh',i:'https://fimgs.net/mdimg/perfume/375x500.98695.jpg'},
+    {b:'Armaf',n:'Odyssey Mandarin Sky',i:'https://fimgs.net/mdimg/perfume/375x500.83132.jpg'},
+    {b:'Armaf',n:'Odyssey Homme White Edition',i:'https://fimgs.net/mdimg/perfume/375x500.64466.jpg'},
+    // MAISON FRANCIS KURKDJIAN
+    {b:'Maison Francis Kurkdjian',n:'Baccarat Rouge 540',i:'https://fimgs.net/mdimg/perfume/375x500.33519.jpg'},
+    // BHARARA
+    {b:'Bharara',n:'Bleu',i:'https://fimgs.net/mdimg/perfume/375x500.79500.jpg'},
+    {b:'Bharara',n:'Farao Ramses I',i:'https://fimgs.net/mdimg/perfume/375x500.105692.jpg'},
+    {b:'Bharara',n:'King',i:'https://fimgs.net/mdimg/perfume/375x500.74184.jpg'},
+    {b:'Bharara',n:'Niche',i:'https://fimgs.net/mdimg/perfume/375x500.79501.jpg'},
+    {b:'Bharara',n:'Viking Rio',i:'https://fimgs.net/mdimg/perfume/375x500.96818.jpg'},
+    // ANTONIO BANDERAS
+    {b:'Antonio Banderas',n:'Blue Seduction',i:'https://fimgs.net/mdimg/perfume/375x500.1088.jpg'},
+    {b:'Antonio Banderas',n:'The Secret',i:'https://fimgs.net/mdimg/perfume/375x500.8923.jpg'},
+    // GIARDINI DI TOSCANA
+    {b:'Giardini Di Toscana',n:'Bianco Latte',i:'https://fimgs.net/mdimg/perfume/375x500.64757.jpg'},
+    // BVLGARI
+    {b:'Bvlgari',n:'Bvlgari Man',i:'https://fimgs.net/mdimg/perfume/375x500.9403.jpg'},
+    {b:'Bvlgari',n:'Bvlgari Man In Black',i:'https://fimgs.net/mdimg/perfume/375x500.26358.jpg'},
+    {b:'Bvlgari',n:'Aqva Pour Homme',i:'https://fimgs.net/mdimg/perfume/375x500.153.jpg'},
+    {b:'Bvlgari',n:'Aqva Pour Homme Marine',i:'https://fimgs.net/mdimg/perfume/375x500.1742.jpg'},
+    // BOND NO 9
+    {b:'Bond No 9',n:'Bleecker Street',i:'https://fimgs.net/mdimg/perfume/375x500.1301.jpg'},
+    {b:'Bond No 9',n:'New York Amber',i:'https://fimgs.net/mdimg/perfume/375x500.13631.jpg'},
+    {b:'Bond No 9',n:'TriBeCa',i:'https://fimgs.net/mdimg/perfume/375x500.59904.jpg'},
+    // BURBERRY
+    {b:'Burberry',n:'Burberry Men',i:'https://fimgs.net/mdimg/perfume/375x500.817.jpg'},
+    {b:'Burberry',n:'Hero',i:'https://fimgs.net/mdimg/perfume/375x500.68627.jpg'},
+    // CARTIER
+    {b:'Cartier',n:'Declaration',i:'https://fimgs.net/mdimg/perfume/375x500.307.jpg'},
+    {b:'Cartier',n:'Eau de Cartier',i:'https://fimgs.net/mdimg/perfume/375x500.309.jpg'},
+    {b:'Cartier',n:'Santos de Cartier',i:'https://fimgs.net/mdimg/perfume/375x500.316.jpg'},
+    // CAROLINA HERRERA
+    {b:'Carolina Herrera',n:'212 Men Aqua',i:'https://fimgs.net/mdimg/perfume/375x500.44127.jpg'},
+    {b:'Carolina Herrera',n:'212 Heroes',i:'https://fimgs.net/mdimg/perfume/375x500.65988.jpg'},
+    {b:'Carolina Herrera',n:'212 Men',i:'https://fimgs.net/mdimg/perfume/375x500.297.jpg'},
+    {b:'Carolina Herrera',n:'212 VIP Black NY',i:'https://fimgs.net/mdimg/perfume/375x500.79162.jpg'},
+    {b:'Carolina Herrera',n:'212 VIP Men Party Fever',i:'https://fimgs.net/mdimg/perfume/375x500.49809.jpg'},
+    {b:'Carolina Herrera',n:'212 Sexy Men',i:'https://fimgs.net/mdimg/perfume/375x500.1054.jpg'},
+    {b:'Carolina Herrera',n:'212 VIP Men',i:'https://fimgs.net/mdimg/perfume/375x500.12865.jpg'},
+    {b:'Carolina Herrera',n:'212 VIP Black',i:'https://fimgs.net/mdimg/perfume/375x500.46093.jpg'},
+    {b:'Carolina Herrera',n:'212 VIP Men Wild Party',i:'https://fimgs.net/mdimg/perfume/375x500.35781.jpg'},
+    {b:'Carolina Herrera',n:'212 VIP Men Wins',i:'https://fimgs.net/mdimg/perfume/375x500.66338.jpg'},
+    {b:'Carolina Herrera',n:'Bad Boy',i:'https://fimgs.net/mdimg/perfume/375x500.55449.jpg'},
+    {b:'Carolina Herrera',n:'Bad Boy Extreme',i:'https://fimgs.net/mdimg/perfume/375x500.78562.jpg'},
+    {b:'Carolina Herrera',n:'CH Men',i:'https://fimgs.net/mdimg/perfume/375x500.6759.jpg'},
+    // CHANEL
+    {b:'Chanel',n:'Allure Homme Sport',i:'https://fimgs.net/mdimg/perfume/375x500.607.jpg'},
+    {b:'Chanel',n:'Bleu de Chanel',i:'https://fimgs.net/mdimg/perfume/375x500.9099.jpg'},
+    // CALVIN KLEIN
+    {b:'Calvin Klein',n:'CK All',i:'https://fimgs.net/mdimg/perfume/375x500.42944.jpg'},
+    {b:'Calvin Klein',n:'Eternity For Men',i:'https://fimgs.net/mdimg/perfume/375x500.258.jpg'},
+    {b:'Calvin Klein',n:'Euphoria Men',i:'https://fimgs.net/mdimg/perfume/375x500.799.jpg'},
+    {b:'Calvin Klein',n:'CK One',i:'https://fimgs.net/mdimg/perfume/375x500.276.jpg'},
+    // MERCEDES-BENZ
+    {b:'Mercedes-Benz',n:'Club Black',i:'https://fimgs.net/mdimg/perfume/375x500.46797.jpg'},
+    // DAVIDOFF
+    {b:'Davidoff',n:'Cool Water',i:'https://fimgs.net/mdimg/perfume/375x500.507.jpg'},
+    // CREED
+    {b:'Creed',n:'Aventus',i:'https://fimgs.net/mdimg/perfume/375x500.9828.jpg'},
+    {b:'Creed',n:'Green Irish Tweed',i:'https://fimgs.net/mdimg/perfume/375x500.474.jpg'},
+    {b:'Creed',n:'Millesime Imperial',i:'https://fimgs.net/mdimg/perfume/375x500.466.jpg'},
+    {b:'Creed',n:'Silver Mountain Water',i:'https://fimgs.net/mdimg/perfume/375x500.472.jpg'},
+    // OTROS DEPORTISTAS
+    {b:'Liz Claiborne',n:'Curve for Men',i:'https://fimgs.net/mdimg/perfume/375x500.1778.jpg'},
+    {b:'Cristiano Ronaldo',n:'CR7 Origins',i:'https://fimgs.net/mdimg/perfume/375x500.72142.jpg'},
+    {b:'Messi',n:'Messi Eau de Parfum',i:'https://fimgs.net/mdimg/perfume/375x500.96224.jpg'},
+    {b:'Zlatan Ibrahimovic',n:'Zlatan Pour Homme',i:'https://fimgs.net/mdimg/perfume/375x500.31376.jpg'},
+    // DIESEL
+    {b:'Diesel',n:'Bad',i:'https://fimgs.net/mdimg/perfume/375x500.39383.jpg'},
+    {b:'Diesel',n:'Fuel for Life Homme',i:'https://fimgs.net/mdimg/perfume/375x500.1605.jpg'},
+    {b:'Diesel',n:'Only The Brave',i:'https://fimgs.net/mdimg/perfume/375x500.5532.jpg'},
+    {b:'Diesel',n:'Plus Plus Masculine',i:'https://fimgs.net/mdimg/perfume/375x500.494.jpg'},
+    {b:'Diesel',n:'Zero Plus Masculine',i:'https://fimgs.net/mdimg/perfume/375x500.493.jpg'},
+    // DIOR
+    {b:'Dior',n:'Fahrenheit',i:'https://fimgs.net/mdimg/perfume/375x500.228.jpg'},
+    {b:'Dior',n:'Sauvage',i:'https://fimgs.net/mdimg/perfume/375x500.31861.jpg'},
+    {b:'Dior',n:'Sauvage Elixir',i:'https://fimgs.net/mdimg/perfume/375x500.68415.jpg'},
+    // DOLCE & GABBANA
+    {b:'Dolce & Gabbana',n:'Light Blue pour Homme',i:'https://fimgs.net/mdimg/perfume/375x500.1068.jpg'},
+    {b:'Dolce & Gabbana',n:'Pour Homme',i:'https://fimgs.net/mdimg/perfume/375x500.15336.jpg'},
+    {b:'Dolce & Gabbana',n:'K by Dolce & Gabbana',i:'https://fimgs.net/mdimg/perfume/375x500.56358.jpg'},
+    {b:'Dolce & Gabbana',n:'The One for Men',i:'https://fimgs.net/mdimg/perfume/375x500.2056.jpg'},
+    // GIVENCHY
+    {b:'Givenchy',n:'Givenchy pour Homme Blue Label',i:'https://fimgs.net/mdimg/perfume/375x500.38.jpg'},
+    // GUCCI
+    {b:'Gucci',n:'Guilty Pour Homme',i:'https://fimgs.net/mdimg/perfume/375x500.11037.jpg'},
+    {b:'Gucci',n:'Guilty Black Pour Homme',i:'https://fimgs.net/mdimg/perfume/375x500.17322.jpg'},
+    // NISHANE
+    {b:'Nishane',n:'Hacivat',i:'https://fimgs.net/mdimg/perfume/375x500.44174.jpg'},
+    // CLINIQUE
+    {b:'Clinique',n:'Happy',i:'https://fimgs.net/mdimg/perfume/375x500.373.jpg'},
+    // AL HARAMAIN
+    {b:'Al Haramain',n:'Amber Oud Aqua Dubai',i:'https://fimgs.net/mdimg/perfume/375x500.96482.jpg'},
+    {b:'Al Haramain',n:'Amber Oud Carbon Edition',i:'https://fimgs.net/mdimg/perfume/375x500.73207.jpg'},
+    {b:'Al Haramain',n:'Amber Oud Gold Edition',i:'https://fimgs.net/mdimg/perfume/375x500.51816.jpg'},
+    {b:'Al Haramain',n:'Amber Oud Private Edition',i:'https://fimgs.net/mdimg/perfume/375x500.83046.jpg'},
+    {b:'Al Haramain',n:'Amber Oud Rouge',i:'https://fimgs.net/mdimg/perfume/375x500.66100.jpg'},
+    // HUGO BOSS
+    {b:'Hugo Boss',n:'Hugo',i:'https://fimgs.net/mdimg/perfume/375x500.570.jpg'},
+    {b:'Hugo Boss',n:'Boss Bottled',i:'https://fimgs.net/mdimg/perfume/375x500.383.jpg'},
+    {b:'Hugo Boss',n:'Boss Bottled Night',i:'https://fimgs.net/mdimg/perfume/375x500.8825.jpg'},
+    {b:'Hugo Boss',n:'Hugo Boss Unlimited',i:'https://fimgs.net/mdimg/perfume/375x500.22528.jpg'},
+    {b:'Hugo Boss',n:'Boss in Motion',i:'https://fimgs.net/mdimg/perfume/375x500.382.jpg'},
+    {b:'Hugo Boss',n:'Boss Orange for Men',i:'https://fimgs.net/mdimg/perfume/375x500.11070.jpg'},
+    {b:'Hugo Boss',n:'Boss Element',i:'https://fimgs.net/mdimg/perfume/375x500.5243.jpg'},
+    {b:'Hugo Boss',n:'Hugo Energise',i:'https://fimgs.net/mdimg/perfume/375x500.569.jpg'},
+    {b:'Hugo Boss',n:'Hugo Iced',i:'https://fimgs.net/mdimg/perfume/375x500.42484.jpg'},
+    {b:'Hugo Boss',n:'Hugo Red',i:'https://fimgs.net/mdimg/perfume/375x500.17157.jpg'},
+    {b:'Hugo Boss',n:'Boss The Scent',i:'https://fimgs.net/mdimg/perfume/375x500.31445.jpg'},
+    {b:'Hugo Boss',n:'Hugo XY',i:'https://fimgs.net/mdimg/perfume/375x500.1509.jpg'},
+    {b:'Hugo Boss',n:'Hugo X Superman',i:'https://fimgs.net/mdimg/perfume/375x500.103872.jpg'},
+    // ILMIN PARFUMS
+    {b:'ILMIN Parfums',n:'Il Bordeaux',i:'https://fimgs.net/mdimg/perfume/375x500.67881.jpg'},
+    {b:'ILMIN Parfums',n:'Il Ego',i:'https://fimgs.net/mdimg/perfume/375x500.67889.jpg'},
+    {b:'ILMIN Parfums',n:'Il Erotique',i:'https://fimgs.net/mdimg/perfume/375x500.67931.jpg'},
+    {b:'ILMIN Parfums',n:'Il Femme',i:'https://fimgs.net/mdimg/perfume/375x500.67937.jpg'},
+    {b:'ILMIN Parfums',n:'Il Kakuno',i:'https://fimgs.net/mdimg/perfume/375x500.67951.jpg'},
+    {b:'ILMIN Parfums',n:'Il Mexico',i:'https://fimgs.net/mdimg/perfume/375x500.67961.jpg'},
+    {b:'ILMIN Parfums',n:'Il Oomph',i:'https://fimgs.net/mdimg/perfume/375x500.67977.jpg'},
+    {b:'ILMIN Parfums',n:'Il Orgasme',i:'https://fimgs.net/mdimg/perfume/375x500.67978.jpg'},
+    {b:'ILMIN Parfums',n:'Il Sativa',i:'https://fimgs.net/mdimg/perfume/375x500.68116.jpg'},
+    // INITIO
+    {b:'Initio Parfums Prives',n:'Atomic Rose',i:'https://fimgs.net/mdimg/perfume/375x500.57587.jpg'},
+    {b:'Initio Parfums Prives',n:'Narcotic Delight',i:'https://fimgs.net/mdimg/perfume/375x500.89368.jpg'},
+    {b:'Initio Parfums Prives',n:'Oud for Greatness',i:'https://fimgs.net/mdimg/perfume/375x500.53641.jpg'},
+    {b:'Initio Parfums Prives',n:'Rehab',i:'https://fimgs.net/mdimg/perfume/375x500.50351.jpg'},
+    // ISSEY MIYAKE
+    {b:'Issey Miyake',n:"L'Eau d'Issey Pour Homme",i:'https://fimgs.net/mdimg/perfume/375x500.721.jpg'},
+    // JEAN PAUL GAULTIER
+    {b:'Jean Paul Gaultier',n:'Le Beau Le Parfum',i:'https://fimgs.net/mdimg/perfume/375x500.72158.jpg'},
+    {b:'Jean Paul Gaultier',n:'Le Beau Paradise Garden',i:'https://fimgs.net/mdimg/perfume/375x500.88836.jpg'},
+    {b:'Jean Paul Gaultier',n:'Le Male',i:'https://fimgs.net/mdimg/perfume/375x500.430.jpg'},
+    {b:'Jean Paul Gaultier',n:'Le Male Elixir',i:'https://fimgs.net/mdimg/perfume/375x500.81642.jpg'},
+    {b:'Jean Paul Gaultier',n:'Ultra Male',i:'https://fimgs.net/mdimg/perfume/375x500.30947.jpg'},
+    {b:'Jean Paul Gaultier',n:'Scandal Pour Homme',i:'https://fimgs.net/mdimg/perfume/375x500.68074.jpg'},
+    // LACOSTE
+    {b:'Lacoste',n:'L.12.12 Blanc For Him',i:'https://fimgs.net/mdimg/perfume/375x500.11043.jpg'},
+    {b:'Lacoste',n:'L.12.12 Blue',i:'https://fimgs.net/mdimg/perfume/375x500.11044.jpg'},
+    {b:'Lacoste',n:'Challenge',i:'https://fimgs.net/mdimg/perfume/375x500.5912.jpg'},
+    {b:'Lacoste',n:'Essential',i:'https://fimgs.net/mdimg/perfume/375x500.787.jpg'},
+    {b:'Lacoste',n:'Match Point',i:'https://fimgs.net/mdimg/perfume/375x500.62252.jpg'},
+    {b:'Lacoste',n:'Red',i:'https://fimgs.net/mdimg/perfume/375x500.3189.jpg'},
+    // LATTAFA
+    {b:'Lattafa',n:'Ajwad',i:'https://fimgs.net/mdimg/perfume/375x500.75099.jpg'},
+    {b:'Lattafa',n:'Art Of Universe',i:'https://fimgs.net/mdimg/perfume/375x500.101314.jpg'},
+    {b:'Lattafa',n:'Asad',i:'https://fimgs.net/mdimg/perfume/375x500.72821.jpg'},
+    {b:'Lattafa',n:'Asad Bourbon',i:'https://fimgs.net/mdimg/perfume/375x500.101124.jpg'},
+    {b:'Lattafa',n:'Asad Zanzibar',i:'https://fimgs.net/mdimg/perfume/375x500.90713.jpg'},
+    {b:'Lattafa',n:'Atlas',i:'https://fimgs.net/mdimg/perfume/375x500.89765.jpg'},
+    {b:'Lattafa',n:"Bade'e Al Oud Amethyst",i:'https://fimgs.net/mdimg/perfume/375x500.68214.jpg'},
+    {b:'Lattafa',n:"Bade'e Al Oud Honor & Glory",i:'https://fimgs.net/mdimg/perfume/375x500.84302.jpg'},
+    {b:'Lattafa',n:"Bade'e Al Oud Oud for Glory",i:'https://fimgs.net/mdimg/perfume/375x500.64948.jpg'},
+    {b:'Lattafa',n:"Bade'e Al Oud Sublime",i:'https://fimgs.net/mdimg/perfume/375x500.83309.jpg'},
+    {b:'Lattafa',n:'Afeef',i:'https://fimgs.net/mdimg/perfume/375x500.100126.jpg'},
+    {b:'Lattafa',n:'Emeer',i:'https://fimgs.net/mdimg/perfume/375x500.89761.jpg'},
+    {b:'Lattafa',n:'Fakhar Black',i:'https://fimgs.net/mdimg/perfume/375x500.70465.jpg'},
+    {b:'Lattafa',n:'Khamrah',i:'https://fimgs.net/mdimg/perfume/375x500.75805.jpg'},
+    {b:'Lattafa',n:'Khamrah Dukhan',i:'https://fimgs.net/mdimg/perfume/375x500.104529.jpg'},
+    {b:'Lattafa',n:'Khamrah Qahwa',i:'https://fimgs.net/mdimg/perfume/375x500.88175.jpg'},
+    {b:'Lattafa',n:'Nebras',i:'https://fimgs.net/mdimg/perfume/375x500.78560.jpg'},
+    {b:'Lattafa',n:'Pisa',i:'https://fimgs.net/mdimg/perfume/375x500.99140.jpg'},
+    {b:'Lattafa',n:'Shaheen Gold',i:'https://fimgs.net/mdimg/perfume/375x500.82814.jpg'},
+    {b:'Lattafa',n:'Shaheen Silver',i:'https://fimgs.net/mdimg/perfume/375x500.82815.jpg'},
+    {b:'Lattafa',n:'Teriaq',i:'https://fimgs.net/mdimg/perfume/375x500.89850.jpg'},
+    // RASASI
+    {b:'Rasasi',n:'La Yuqawam Homme',i:'https://fimgs.net/mdimg/perfume/375x500.19668.jpg'},
+    // LE LABO
+    {b:'Le Labo',n:'Bergamote 22',i:'https://fimgs.net/mdimg/perfume/375x500.6327.jpg'},
+    {b:'Le Labo',n:'Lavande 31',i:'https://fimgs.net/mdimg/perfume/375x500.84249.jpg'},
+    {b:'Le Labo',n:'Santal 33',i:'https://fimgs.net/mdimg/perfume/375x500.12201.jpg'},
+    {b:'Le Labo',n:'The Matcha 26',i:'https://fimgs.net/mdimg/perfume/375x500.69731.jpg'},
+    // LOEWE
+    {b:'Loewe',n:'Loewe 7',i:'https://fimgs.net/mdimg/perfume/375x500.10253.jpg'},
+    {b:'Loewe',n:'Solo Loewe',i:'https://fimgs.net/mdimg/perfume/375x500.3643.jpg'},
+    // LORENZO PAZZAGLIA
+    {b:'Lorenzo Pazzaglia',n:'Sex-Sea',i:'https://fimgs.net/mdimg/perfume/375x500.74241.jpg'},
+    {b:'Lorenzo Pazzaglia',n:'Summer Hammer',i:'https://fimgs.net/mdimg/perfume/375x500.81476.jpg'},
+    {b:'Lorenzo Pazzaglia',n:'Sun-gria',i:'https://fimgs.net/mdimg/perfume/375x500.90748.jpg'},
+    // LOUIS VUITTON
+    {b:'Louis Vuitton',n:'California Dream',i:'https://fimgs.net/mdimg/perfume/375x500.60388.jpg'},
+    {b:'Louis Vuitton',n:'City Of Stars',i:'https://fimgs.net/mdimg/perfume/375x500.73344.jpg'},
+    {b:'Louis Vuitton',n:'Imagination',i:'https://fimgs.net/mdimg/perfume/375x500.67370.jpg'},
+    {b:'Louis Vuitton',n:"L'Immensité",i:'https://fimgs.net/mdimg/perfume/375x500.49751.jpg'},
+    {b:'Louis Vuitton',n:'Ombre Nomade',i:'https://fimgs.net/mdimg/perfume/375x500.49755.jpg'},
+    {b:'Louis Vuitton',n:'On The Beach',i:'https://fimgs.net/mdimg/perfume/375x500.66060.jpg'},
+    {b:'Louis Vuitton',n:'Pacific Chill',i:'https://fimgs.net/mdimg/perfume/375x500.81423.jpg'},
+    // PRADA
+    {b:'Prada',n:'Luna Rossa Carbon',i:'https://fimgs.net/mdimg/perfume/375x500.43402.jpg'},
+    // MANCERA
+    {b:'Mancera',n:'Cedrat Boise',i:'https://fimgs.net/mdimg/perfume/375x500.15211.jpg'},
+    // PARFUMS DE MARLY
+    {b:'Parfums de Marly',n:'Althaïr',i:'https://fimgs.net/mdimg/perfume/375x500.84109.jpg'},
+    {b:'Parfums de Marly',n:'Herod',i:'https://fimgs.net/mdimg/perfume/375x500.16939.jpg'},
+    {b:'Parfums de Marly',n:'Layton',i:'https://fimgs.net/mdimg/perfume/375x500.39314.jpg'},
+    {b:'Parfums de Marly',n:'Pegasus',i:'https://fimgs.net/mdimg/perfume/375x500.16938.jpg'},
+    // MONTALE
+    {b:'Montale',n:'Arabians Tonka',i:'https://fimgs.net/mdimg/perfume/375x500.57384.jpg'},
+    {b:'Montale',n:'Intense Cafe',i:'https://fimgs.net/mdimg/perfume/375x500.18021.jpg'},
+    {b:'Montale',n:'Ristretto Intense Café',i:'https://fimgs.net/mdimg/perfume/375x500.55001.jpg'},
+    {b:'Montale',n:'Starry Night',i:'https://fimgs.net/mdimg/perfume/375x500.31771.jpg'},
+    {b:'Montale',n:'Wood and Spices',i:'https://fimgs.net/mdimg/perfume/375x500.1147.jpg'},
+    // MONTBLANC
+    {b:'Montblanc',n:'Emblem',i:'https://fimgs.net/mdimg/perfume/375x500.23711.jpg'},
+    {b:'Montblanc',n:'Explorer',i:'https://fimgs.net/mdimg/perfume/375x500.52002.jpg'},
+    {b:'Montblanc',n:'Individuel',i:'https://fimgs.net/mdimg/perfume/375x500.4193.jpg'},
+    {b:'Montblanc',n:'Legend Spirit',i:'https://fimgs.net/mdimg/perfume/375x500.33443.jpg'},
+    {b:'Montblanc',n:'Legend',i:'https://fimgs.net/mdimg/perfume/375x500.11784.jpg'},
+    {b:'Montblanc',n:'Starwalker',i:'https://fimgs.net/mdimg/perfume/375x500.4023.jpg'},
+    // MOSCHINO
+    {b:'Moschino',n:'Moschino Forever',i:'https://fimgs.net/mdimg/perfume/375x500.11613.jpg'},
+    {b:'Moschino',n:'Toy 2 Pearl',i:'https://fimgs.net/mdimg/perfume/375x500.84718.jpg'},
+    {b:'Moschino',n:'Toy Boy',i:'https://fimgs.net/mdimg/perfume/375x500.55858.jpg'},
+    // NAUTICA
+    {b:'Nautica',n:'Nautica Classic',i:'https://fimgs.net/mdimg/perfume/375x500.2479.jpg'},
+    {b:'Nautica',n:'Nautica Voyage',i:'https://fimgs.net/mdimg/perfume/375x500.913.jpg'},
+    // DUMONT
+    {b:'Dumont',n:'Nitro Red',i:'https://fimgs.net/mdimg/perfume/375x500.73023.jpg'},
+    // ORIENTICA
+    {b:'Orientica',n:'Amber Rouge',i:'https://fimgs.net/mdimg/perfume/375x500.69364.jpg'},
+    {b:'Orientica',n:'Oud Saffron',i:'https://fimgs.net/mdimg/perfume/375x500.69363.jpg'},
+    {b:'Orientica',n:'Royal Amber',i:'https://fimgs.net/mdimg/perfume/375x500.69362.jpg'},
+    {b:'Orientica',n:'Royal Bleu',i:'https://fimgs.net/mdimg/perfume/375x500.78001.jpg'},
+    // MAISON CRIVELLI
+    {b:'Maison Crivelli',n:'Oud Maracujá',i:'https://fimgs.net/mdimg/perfume/375x500.83842.jpg'},
+    // PACO RABANNE
+    {b:'Paco Rabanne',n:"Black XS L'Aphrodisiaque",i:'https://fimgs.net/mdimg/perfume/375x500.18899.jpg'},
+    {b:'Paco Rabanne',n:'Black XS',i:'https://fimgs.net/mdimg/perfume/375x500.514.jpg'},
+    {b:'Paco Rabanne',n:"Black XS L'Exces",i:'https://fimgs.net/mdimg/perfume/375x500.13805.jpg'},
+    {b:'Paco Rabanne',n:'Invictus',i:'https://fimgs.net/mdimg/perfume/375x500.18471.jpg'},
+    {b:'Paco Rabanne',n:'Invictus Intense',i:'https://fimgs.net/mdimg/perfume/375x500.42891.jpg'},
+    {b:'Paco Rabanne',n:'Invictus Legend',i:'https://fimgs.net/mdimg/perfume/375x500.54323.jpg'},
+    {b:'Paco Rabanne',n:'Invictus Platinum',i:'https://fimgs.net/mdimg/perfume/375x500.72557.jpg'},
+    {b:'Paco Rabanne',n:'Invictus Victory',i:'https://fimgs.net/mdimg/perfume/375x500.65177.jpg'},
+    {b:'Paco Rabanne',n:'1 Million',i:'https://fimgs.net/mdimg/perfume/375x500.3747.jpg'},
+    {b:'Paco Rabanne',n:'1 Million Elixir',i:'https://fimgs.net/mdimg/perfume/375x500.71708.jpg'},
+    {b:'Paco Rabanne',n:'1 Million Lucky',i:'https://fimgs.net/mdimg/perfume/375x500.48903.jpg'},
+    {b:'Paco Rabanne',n:'1 Million Parfum',i:'https://fimgs.net/mdimg/perfume/375x500.60035.jpg'},
+    {b:'Paco Rabanne',n:'1 Million Privé',i:'https://fimgs.net/mdimg/perfume/375x500.37698.jpg'},
+    {b:'Paco Rabanne',n:'1 Million Royal',i:'https://fimgs.net/mdimg/perfume/375x500.79159.jpg'},
+    {b:'Paco Rabanne',n:'Phantom',i:'https://fimgs.net/mdimg/perfume/375x500.68226.jpg'},
+    {b:'Paco Rabanne',n:'Pure XS',i:'https://fimgs.net/mdimg/perfume/375x500.46038.jpg'},
+    // PARIS HILTON
+    {b:'Paris Hilton',n:'Paris Hilton for Men',i:'https://fimgs.net/mdimg/perfume/375x500.1435.jpg'},
+    // PERRY ELLIS
+    {b:'Perry Ellis',n:'360° for Men',i:'https://fimgs.net/mdimg/perfume/375x500.1904.jpg'},
+    {b:'Perry Ellis',n:'360° Red for Men',i:'https://fimgs.net/mdimg/perfume/375x500.1906.jpg'},
+    {b:'Perry Ellis',n:'America',i:'https://fimgs.net/mdimg/perfume/375x500.11972.jpg'},
+    // RALPH LAUREN
+    {b:'Ralph Lauren',n:'Polo Black',i:'https://fimgs.net/mdimg/perfume/375x500.1197.jpg'},
+    {b:'Ralph Lauren',n:'Polo Blue',i:'https://fimgs.net/mdimg/perfume/375x500.1198.jpg'},
+    {b:'Ralph Lauren',n:'Polo Red',i:'https://fimgs.net/mdimg/perfume/375x500.18598.jpg'},
+    // VICTORINOX
+    {b:'Victorinox Swiss Army',n:'Swiss Army Classic',i:'https://fimgs.net/mdimg/perfume/375x500.6672.jpg'},
+    // TED LAPIDUS
+    {b:'Ted Lapidus',n:'Lapidus Pour Homme',i:'https://fimgs.net/mdimg/perfume/375x500.5943.jpg'},
+    // TOM FORD
+    {b:'Tom Ford',n:'Costa Azzurra',i:'https://fimgs.net/mdimg/perfume/375x500.25482.jpg'},
+    {b:'Tom Ford',n:'Eau de Soleil Blanc',i:'https://fimgs.net/mdimg/perfume/375x500.48152.jpg'},
+    {b:'Tom Ford',n:'Fucking Fabulous',i:'https://fimgs.net/mdimg/perfume/375x500.46513.jpg'},
+    {b:'Tom Ford',n:'Noir',i:'https://fimgs.net/mdimg/perfume/375x500.15727.jpg'},
+    {b:'Tom Ford',n:'Ombré Leather',i:'https://fimgs.net/mdimg/perfume/375x500.50239.jpg'},
+    {b:'Tom Ford',n:'Oud Wood',i:'https://fimgs.net/mdimg/perfume/375x500.1826.jpg'},
+    // TOMMY HILFIGER
+    {b:'Tommy Hilfiger',n:'Tommy',i:'https://fimgs.net/mdimg/perfume/375x500.6314.jpg'},
+    // VALENTINO
+    {b:'Valentino',n:'Valentino Uomo Born in Roma',i:'https://fimgs.net/mdimg/perfume/375x500.55963.jpg'},
+    {b:'Valentino',n:'Born in Roma Green Stravaganza',i:'https://fimgs.net/mdimg/perfume/375x500.88989.jpg'},
+    {b:'Valentino',n:'Valentino Uomo',i:'https://fimgs.net/mdimg/perfume/375x500.19558.jpg'},
+    // VERSACE
+    {b:'Versace',n:'Versace Pour Homme',i:'https://fimgs.net/mdimg/perfume/375x500.2318.jpg'},
+    {b:'Versace',n:'Dylan Blue',i:'https://fimgs.net/mdimg/perfume/375x500.40031.jpg'},
+    {b:'Versace',n:'Man Eau Fraiche',i:'https://fimgs.net/mdimg/perfume/375x500.644.jpg'},
+    {b:'Versace',n:'Eros',i:'https://fimgs.net/mdimg/perfume/375x500.16657.jpg'},
+    {b:'Versace',n:'Eros Flame',i:'https://fimgs.net/mdimg/perfume/375x500.52180.jpg'},
+    // VIKTOR & ROLF
+    {b:'Viktor & Rolf',n:'Spicebomb Extreme',i:'https://fimgs.net/mdimg/perfume/375x500.30499.jpg'},
+    {b:'Viktor & Rolf',n:'Spicebomb Infrared',i:'https://fimgs.net/mdimg/perfume/375x500.66514.jpg'},
+    // OTROS
+    {b:'French Avenue',n:'Vulcan Feu',i:'https://fimgs.net/mdimg/perfume/375x500.105520.jpg'},
+    {b:'Abercrombie & Fitch',n:'Fierce',i:'https://fimgs.net/mdimg/perfume/375x500.3508.jpg'},
+    {b:'Animale',n:'Animale for Men',i:'https://fimgs.net/mdimg/perfume/375x500.5922.jpg'},
+    {b:'Billie Eilish',n:'Eilish No 2',i:'https://fimgs.net/mdimg/perfume/375x500.76532.jpg'},
+    {b:'Enrique Iglesias',n:'Adrenaline',i:'https://fimgs.net/mdimg/perfume/375x500.25965.jpg'},
+    {b:'Xerjoff',n:'Erba Pura',i:'https://fimgs.net/mdimg/perfume/375x500.55157.jpg'},
+    {b:'Xerjoff',n:'Torino22',i:'https://fimgs.net/mdimg/perfume/375x500.77059.jpg'},
+    {b:'Yves Saint Laurent',n:'Y Elixir',i:'https://fimgs.net/mdimg/perfume/375x500.90024.jpg'},
+    {b:'Yanbal',n:'Solo',i:'https://fimgs.net/mdimg/perfume/375x500.30915.jpg'},
+  ];
+
+  function escH(s) { return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;'); }
+
+  // Mapa de cantidades por id de perfume en el modal
+  const modalQty = {};
+
+  function renderModal(lista) {
+    const cuerpo = document.getElementById('cuerpoModal');
+    const contador = document.getElementById('contadorResultados');
+    cuerpo.innerHTML = '';
+    if (!lista.length) {
+      cuerpo.innerHTML = '<div class="modal-empty">No se encontraron fragancias.</div>';
+      contador.textContent = '0 resultados';
+      return;
+    }
+    contador.textContent = lista.length + ' fragancia' + (lista.length !== 1 ? 's' : '');
+    const grid = document.createElement('div');
+    grid.className = 'modal-grid';
+    lista.forEach(p => {
+      const id = idProducto(p.n, p.b);
+      if (!modalQty[id]) modalQty[id] = 1;
+      const proxyImg = 'https://wsrv.nl/?url=' + p.i.replace(/^https?:\/\//,'');
+      const card = document.createElement('div');
+      card.className = 'mc-card';
+      card.innerHTML = `
+        <div class="mc-img-wrap" data-n="${escH(p.n)}" data-b="${escH(p.b)}" data-i="${escH(p.i)}">
+          <img class="mc-img" src="${proxyImg}" alt="${escH(p.n)}" loading="lazy"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="mc-img-ph" style="display:none">🌿</div>
+          <div class="mc-overlay"></div>
+        </div>
+        <div class="mc-body">
+          <p class="mc-nombre" data-n="${escH(p.n)}" data-b="${escH(p.b)}" data-i="${escH(p.i)}">${escH(p.n)}</p>
+          <p class="mc-inspirado">Inspirado en ${escH(p.b)}</p>
+          <p class="mc-precio">$${PRECIO_UNIDAD.toLocaleString('es-CO')} COP</p>
+        </div>
+        <div class="mc-footer">
+          <div class="mc-qty-row">
+            <button class="mc-qty-btn" data-id="${escH(id)}" data-d="-1">−</button>
+            <span class="mc-qty-val" id="qty-${escH(id)}">${modalQty[id]}</span>
+            <button class="mc-qty-btn" data-id="${escH(id)}" data-d="1">+</button>
+          </div>
+          <button class="mc-btn-carrito" data-n="${escH(p.n)}" data-b="${escH(p.b)}" data-i="${escH(p.i)}" data-id="${escH(id)}">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Agregar al carrito
+          </button>
+        </div>`;
+      grid.appendChild(card);
+    });
+    cuerpo.appendChild(grid);
+
+    // Qty buttons
+    cuerpo.querySelectorAll('.mc-qty-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        modalQty[id] = Math.max(1, (modalQty[id] || 1) + +btn.dataset.d);
+        const el = document.getElementById('qty-' + id);
+        if (el) el.textContent = modalQty[id];
+      });
+    });
+  }
+
+  function filtrarPerfumes(q) {
+    const t = q.toLowerCase().trim();
+    if (!t) { renderModal(perfumesHombre); return; }
+    renderModal(perfumesHombre.filter(p => p.n.toLowerCase().includes(t) || p.b.toLowerCase().includes(t)));
+  }
+
+  function abrirModal() {
+    renderModal(perfumesHombre);
+    document.getElementById('modalHombre').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('buscadorHombre').value = '';
+  }
+
+  function cerrarModal() {
+    document.getElementById('modalHombre').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // IMAGE POPUP — guarda el perfume abierto para poder agregarlo al carrito
+  let popupActual = { nombre:'', marca:'', img:'' };
+
+  function verImagen(nombre, marca, img) {
+    popupActual = { nombre, marca, img };
+    const popup = document.getElementById('imgPopup');
+    const imgEl = document.getElementById('imgPopupImg');
+    const errorEl = document.getElementById('imgPopupError');
+    imgEl.style.display = 'block';
+    errorEl.style.display = 'none';
+    const proxyUrl = 'https://wsrv.nl/?url=' + img.replace(/^https?:\/\//, '');
+    imgEl.src = proxyUrl;
+    imgEl.alt = nombre;
+    document.getElementById('imgPopupMarca').textContent = marca;
+    document.getElementById('imgPopupNombre').textContent = nombre;
+    popup.classList.add('open');
+  }
+
+  function agregarDesdePopup() {
+    if (!popupActual.nombre) return;
+    agregarAlCarrito(popupActual.nombre, popupActual.marca, popupActual.img, 0);
+    cerrarImagen();
+    abrirCarrito();
+  }
+
+  function cerrarImagen() {
+    document.getElementById('imgPopup').classList.remove('open');
+  }
+
+  document.getElementById('imgPopup').addEventListener('click', function(e) {
+    if (e.target === this) cerrarImagen();
+  });
+
+  document.getElementById('modalHombre').addEventListener('click', function(e) {
+    if (e.target === this) cerrarModal();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { cerrarModal(); cerrarImagen(); cerrarCarrito(); cerrarCheckout(); }
+  });
+
+  // ══════════════════════════════════════════════
+  //  CARRITO — lógica completa
+  // ══════════════════════════════════════════════
+  const PRECIO_UNIDAD = 55000; // Precio por defecto (la cliente debe actualizar)
+  let carrito = []; // [{id, nombre, marca, img, precio, qty}]
+
+  function idProducto(nombre, marca) { return (marca + '__' + nombre).replace(/\s+/g,'_'); }
+
+  function agregarAlCarrito(nombre, marca, img, precio) {
+    const p = precio || PRECIO_UNIDAD;
+    const id = idProducto(nombre, marca);
+    const existente = carrito.find(x => x.id === id);
+    if (existente) {
+      existente.qty++;
+    } else {
+      carrito.push({ id, nombre, marca, img, precio: p, qty: 1 });
+    }
+    actualizarCarritoUI();
+    flashCartBtn();
+  }
+
+  function cambiarCantidad(id, delta) {
+    const item = carrito.find(x => x.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) carrito = carrito.filter(x => x.id !== id);
+    actualizarCarritoUI();
+  }
+
+  function eliminarItem(id) {
+    carrito = carrito.filter(x => x.id !== id);
+    actualizarCarritoUI();
+  }
+
+  function totalCarrito() { return carrito.reduce((s, x) => s + x.precio * x.qty, 0); }
+
+  function formatCOP(n) { return '$' + n.toLocaleString('es-CO'); }
+
+  function actualizarCarritoUI() {
+    const total = totalCarrito();
+    const count = carrito.reduce((s, x) => s + x.qty, 0);
+
+    // Contador nav
+    const cartCountEl = document.getElementById('cartCountMob');
+    if (cartCountEl) { cartCountEl.textContent = count; cartCountEl.classList.toggle('visible', count > 0); }
+
+    // Total
+    document.getElementById('cartTotal').textContent = formatCOP(total);
+
+    // Botón checkout
+    const btn = document.getElementById('cartCheckoutBtn');
+    if (btn) btn.disabled = carrito.length === 0;
+
+    // Items
+    const container = document.getElementById('cartItems');
+    const empty = document.getElementById('cartEmpty');
+    if (carrito.length === 0) {
+      empty.style.display = 'block';
+      // Elimina items renderizados
+      container.querySelectorAll('.cart-item').forEach(el => el.remove());
+      return;
+    }
+    empty.style.display = 'none';
+
+    // Reconstruye lista
+    container.querySelectorAll('.cart-item').forEach(el => el.remove());
+    carrito.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.dataset.id = item.id;
+      const proxyImg = 'https://wsrv.nl/?url=' + item.img.replace(/^https?:\/\//,'');
+      div.innerHTML = `
+        <img class="cart-item-img" src="${proxyImg}" alt="${escH(item.nombre)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cart-item-img-ph" style="display:none">🌿</div>
+        <div class="cart-item-info">
+          <span class="cart-item-brand">${escH(item.marca)}</span>
+          <p class="cart-item-name">${escH(item.nombre)}</p>
+          <p class="cart-item-price">${formatCOP(item.precio)}</p>
+          <div class="cart-item-actions">
+            <button class="qty-btn" data-id="${escH(item.id)}" data-d="-1">−</button>
+            <span class="qty-val">${item.qty}</span>
+            <button class="qty-btn" data-id="${escH(item.id)}" data-d="1">+</button>
+            <button class="cart-item-remove" data-id="${escH(item.id)}" data-rm="1" title="Eliminar">×</button>
+          </div>
+        </div>`;
+      container.appendChild(div);
+    });
+
+    // Delegación de eventos en el contenedor
+    container.querySelectorAll('.qty-btn').forEach(btn => {
+      btn.onclick = () => cambiarCantidad(btn.dataset.id, +btn.dataset.d);
+    });
+    container.querySelectorAll('.cart-item-remove').forEach(btn => {
+      btn.onclick = () => eliminarItem(btn.dataset.id);
+    });
+  }
+
+  function flashCartBtn() {
+    const btns = document.querySelectorAll('.cart-btn');
+    btns.forEach(b => {
+      b.style.transform = 'scale(1.25)';
+      setTimeout(() => b.style.transform = '', 300);
+    });
+  }
+
+  function abrirCarrito() {
+    document.getElementById('cartSidebar').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function cerrarCarrito() {
+    document.getElementById('cartSidebar').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── CHECKOUT ──
+  function irCheckout() {
+    if (carrito.length === 0) return;
+    cerrarCarrito();
+    rellenarResumenCheckout();
+    document.getElementById('checkoutStep1').style.display = 'block';
+    document.getElementById('checkoutStep2').style.display = 'none';
+    document.getElementById('checkoutOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function cerrarCheckout() {
+    document.getElementById('checkoutOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function rellenarResumenCheckout() {
+    const container = document.getElementById('ckResumenItems');
+    container.innerHTML = '';
+    carrito.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'order-summary-item';
+      row.innerHTML = `<span>${item.qty}× ${escH(item.nombre)}</span><span>${formatCOP(item.precio * item.qty)}</span>`;
+      container.appendChild(row);
+    });
+    document.getElementById('ckResumenTotal').textContent = formatCOP(totalCarrito());
+  }
+
+  function irPasoNequi() {
+    const nombre = document.getElementById('ckNombre').value.trim();
+    const tel = document.getElementById('ckTel').value.trim();
+    const dir = document.getElementById('ckDir').value.trim();
+    if (!nombre || !tel || !dir) {
+      alert('Por favor completa nombre, WhatsApp y dirección para continuar.');
+      return;
+    }
+    document.getElementById('nequiMonto').textContent = formatCOP(totalCarrito());
+    // Construye mensaje WhatsApp
+    let msg = '🛍️ *Nuevo pedido — Fragancias SK*\n\n';
+    msg += `👤 *Cliente:* ${nombre}\n`;
+    msg += `📱 *WhatsApp:* ${tel}\n`;
+    msg += `📍 *Dirección:* ${dir}\n`;
+    const notas = document.getElementById('ckNotas').value.trim();
+    if (notas) msg += `📝 *Notas:* ${notas}\n`;
+    msg += '\n*Productos pedidos:*\n';
+    carrito.forEach(item => {
+      msg += `• ${item.qty}× ${item.nombre} (${item.marca}) — ${formatCOP(item.precio * item.qty)}\n`;
+    });
+    msg += `\n💰 *Total: ${formatCOP(totalCarrito())}*\n`;
+    msg += '\n✅ He realizado el pago por Nequi al número 305 364 3196.\nAdjunto el comprobante de pago.';
+    document.getElementById('btnConfirmarWa').onclick = () => {
+      window.open('https://wa.me/573053643196?text=' + encodeURIComponent(msg), '_blank');
+      carrito = [];
+      actualizarCarritoUI();
+      cerrarCheckout();
+    };
+    document.getElementById('checkoutStep1').style.display = 'none';
+    document.getElementById('checkoutStep2').style.display = 'block';
+  }
+
+  function volverPaso1() {
+    document.getElementById('checkoutStep1').style.display = 'block';
+    document.getElementById('checkoutStep2').style.display = 'none';
+  }
+
+  // VER MÁS / VER MENOS en catálogos
+  function toggleExtra(seccion) {
+    const grid = document.getElementById('grid' + seccion);
+    const btn  = document.getElementById('verMas' + seccion);
+    const extras = grid.querySelectorAll('.prod-extra');
+    const ocultos = extras[0].style.display === 'none';
+    extras.forEach(el => { el.style.display = ocultos ? 'block' : 'none'; });
+    btn.textContent = ocultos ? 'Ver menos ↑' : 'Ver 3 más ↓';
+  }
+
+  // Inicializar UI del carrito
+  actualizarCarritoUI();
+
+  // Delegación de clicks en el modal — imagen/nombre → popup; botón → carrito con qty
+  document.getElementById('cuerpoModal').addEventListener('click', function(e) {
+    const imgEl  = e.target.closest('.mc-img-wrap');
+    const nomEl  = e.target.closest('.mc-nombre');
+    const btnEl  = e.target.closest('.mc-btn-carrito');
+    if (imgEl && !e.target.closest('.mc-btn-carrito')) {
+      verImagen(imgEl.dataset.n, imgEl.dataset.b, imgEl.dataset.i);
+    } else if (nomEl) {
+      verImagen(nomEl.dataset.n, nomEl.dataset.b, nomEl.dataset.i);
+    } else if (btnEl) {
+      const id = btnEl.dataset.id;
+      const qty = modalQty[id] || 1;
+      // Agrega qty veces al carrito
+      for (let i = 0; i < qty; i++) {
+        agregarAlCarrito(btnEl.dataset.n, btnEl.dataset.b, btnEl.dataset.i, 0);
+      }
+      btnEl.classList.add('added');
+      btnEl.innerHTML = '✓ Agregado';
+      setTimeout(() => {
+        btnEl.classList.remove('added');
+        btnEl.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> Agregar al carrito`;
+      }, 1400);
+    }
+  });
+
+  // PARALLAX ORBS
+  window.addEventListener('scroll', () => {
+    const sy = window.scrollY;
+    const o1 = document.querySelector('.orb-1');
+    const o2 = document.querySelector('.orb-2');
+    if (o1) o1.style.transform = `translateY(${sy * 0.12}px)`;
+    if (o2) o2.style.transform = `translateY(${-sy * 0.08}px)`;
+  }, { passive: true });
+</script>
+</body>
+</html>
